@@ -1,0 +1,84 @@
+# SplittingGo API（揪團分帳）
+
+Next.js Route Handlers（TypeScript、Node.js runtime）部署在 Vercel，資料存在 Supabase Postgres。
+前端只呼叫這個 API，API 驗證 LINE 身分與權限後才存取資料庫。
+
+## 開發進度
+
+| 階段 | 內容 | 狀態 |
+| --- | --- | --- |
+| 1 | 專案骨架、資料表 migration、交易用的 Postgres function、圖片 bucket | 完成 |
+| 2 | 共通層（錯誤格式、驗證、分頁）與 LINE 登入 | 未開始 |
+| 3 | 活動與成員端點 | 未開始 |
+| 4 | 帳單、帳單圖片、分類、幣別端點 | 未開始 |
+| 5 | 結算 | 未開始 |
+| 6 | 部署與實測 | 未開始 |
+
+## 目錄
+
+```
+app/api/v1/          Route Handlers（路徑對應 /api/v1/...）
+lib/                 伺服器端共用程式（環境變數、Supabase client）
+supabase/migrations/ 資料庫 migration，依檔名順序套用
+supabase/seed.sql    本機用的範例分類
+tests/db/            資料庫測試（純 SQL，不需要 Docker）
+scripts/test-db.sh   建立暫存 Postgres、套用 migration、執行資料庫測試
+```
+
+## 資料庫
+
+`supabase/migrations/` 依序建立：
+
+1. `init_schema`：7 張資料表。全部開啟 RLS 且沒有任何政策，前端角色也沒有資料表權限。
+2. `functions`：需要整批成功或整批取消的操作。錯誤以代碼字串回報（例如 `LAST_HOST`），API 再轉成 HTTP 錯誤。
+   - `create_event`：建立活動，建立者成為主揪，寫入分類。
+   - `update_event`：只更新有傳的欄位，可一併取代分類。
+   - `delete_event`：活動仍有帳單時回 `EVENT_HAS_BILLS`。
+   - `join_event`：憑邀請碼加入已發布的活動，重複加入不會出錯。
+   - `set_event_host`、`remove_event_member`：檢查最後一位主揪與帳單紀錄。
+   - `save_bill`、`delete_bill`：新增或整筆更新帳單與分攤；只有建立者可改刪。
+3. `storage`：私有 bucket `bill-images`，上限 5 MB，只收 JPEG、PNG、WebP。
+
+資料表層也有保護，即使繞過 API 也不會寫入錯誤資料：
+
+- 付款人、帳單建立者、分攤者都用複合外鍵指向 `event_member`，必須是同一活動的成員，有帳單紀錄的成員無法被刪除。
+- 活動有帳單時不能刪除；刪除帳單會一併刪除分攤。
+- 活動發布後無法改回未發布；結束時間不可早於開始。
+- 幣別設在活動上（預設 TWD），同一活動只有一種幣別；活動已有帳單時不能改幣別。
+- 金額為大於 0 的整數（活動幣別的最小單位），分攤金額不可為負，幣別為 3 碼大寫代碼。
+
+### 執行資料庫測試
+
+需要本機安裝 PostgreSQL（`initdb`、`pg_ctl`、`psql`）：
+
+```bash
+npm run test:db
+```
+
+### 套用到 Supabase
+
+```bash
+npx supabase login
+npx supabase link --project-ref <project-ref>
+npx supabase db push
+```
+
+## 環境變數
+
+複製 `.env.example` 為 `.env.local` 填入。這些變數只放在伺服器端，不可加 `NEXT_PUBLIC_` 前綴。
+
+| 變數 | 用途 |
+| --- | --- |
+| `SUPABASE_URL` | Supabase 專案網址 |
+| `SUPABASE_SECRET_KEY` | 伺服器存取資料庫，會略過 RLS |
+| `LINE_LOGIN_CHANNEL_ID` | 驗證 LINE ID token |
+| `SESSION_JWT_SECRET` | 簽發 access token |
+
+## 指令
+
+```bash
+npm run dev        # 本機開發
+npm run typecheck  # TypeScript 檢查
+npm run build      # 正式建置
+npm run test:db    # 資料庫測試
+```
