@@ -9,7 +9,8 @@ begin
 exception
   when others then
     if sqlerrm like 'expected error %' then raise; end if;
-    if sqlerrm <> p_expected and sqlstate <> p_expected then
+    -- p_expected 可用 | 分隔多個可接受的值
+    if not (sqlerrm = any(string_to_array(p_expected, '|')) or sqlstate = any(string_to_array(p_expected, '|'))) then
       raise exception 'expected % but got % (%) for: %', p_expected, sqlerrm, sqlstate, p_sql;
     end if;
 end;
@@ -157,9 +158,9 @@ begin
   perform remove_event_member(e, m4);
   perform pg_temp.assert(not exists (select 1 from event_member where event_id = e and member_id = m4), 'member removed');
 
-  -- 直接刪除成員資料列也會被外鍵擋住
+  -- 直接刪除成員資料列也會被外鍵擋住（PG18 起 RESTRICT 回 23001，之前是 23503）
   perform pg_temp.expect_error(format($q$delete from event_member where event_id = %s and member_id = %s$q$, e, m3),
-                               '23503');
+                               '23503|23001');
 
   -- ---- 刪除帳單與活動 ----
   perform pg_temp.expect_error(format($q$select delete_event(%s)$q$, e), 'EVENT_HAS_BILLS');
