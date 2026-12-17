@@ -51,7 +51,7 @@ describe("POST /auth/line", () => {
     const res = await login(loginRequest({ id_token: "tok" }), {});
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.data.expires_in).toBe(3600);
+    expect(body.data.expires_in).toBe(28800);
     expect(body.data.member).toEqual({ member_id: 1, display_name: "小明", picture_url: "https://p/1" });
     expect(JSON.stringify(body)).not.toContain("Uabc");
 

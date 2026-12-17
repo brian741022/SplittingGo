@@ -79,7 +79,7 @@ npx supabase db push
 
 1. 前端以 `liff.getIDToken()` 取得 ID token，呼叫 `POST /api/v1/auth/line`，本文為 `{ "id_token": "..." }`。
 2. API 把 ID token 與 `LINE_LOGIN_CHANNEL_ID` 送到 LINE 的 `https://api.line.me/oauth2/v2.1/verify`，以回傳的 `sub` 當作 LINE 使用者 ID，新增或更新成員。
-3. API 回傳 1 小時有效的 access token（HS256，只含 member_id）。之後每個請求帶 `Authorization: Bearer <access_token>`。
+3. API 回傳 8 小時有效的 access token（HS256，只含 member_id）。之後每個請求帶 `Authorization: Bearer <access_token>`。
 4. 過期或無效時回 401，前端重新走 LIFF 登入。
 
 ## 端點
