@@ -1,6 +1,7 @@
+import { ApiError, errorResponse } from "@/lib/http";
+
 // 未定義的 /api/v1 路徑統一回傳 JSON 格式的 404
-const notFound = () =>
-  Response.json({ error: { code: "NOT_FOUND", message: "Endpoint not found" } }, { status: 404 });
+const notFound = async () => errorResponse(new ApiError("NOT_FOUND", "端點不存在"));
 
 export const GET = notFound;
 export const POST = notFound;

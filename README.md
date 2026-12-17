@@ -8,7 +8,7 @@ Next.js Route Handlers（TypeScript、Node.js runtime）部署在 Vercel，資�
 | 階段 | 內容 | 狀態 |
 | --- | --- | --- |
 | 1 | 專案骨架、資料表 migration、交易用的 Postgres function、圖片 bucket | 完成 |
-| 2 | 共通層（錯誤格式、驗證、分頁）與 LINE 登入 | 未開始 |
+| 2 | 共通層（錯誤格式、驗證、分頁）與 LINE 登入 | 完成 |
 | 3 | 活動與成員端點 | 未開始 |
 | 4 | 帳單、帳單圖片、分類、幣別端點 | 未開始 |
 | 5 | 結算 | 未開始 |
@@ -18,9 +18,16 @@ Next.js Route Handlers（TypeScript、Node.js runtime）部署在 Vercel，資�
 
 ```
 app/api/v1/          Route Handlers（路徑對應 /api/v1/...）
-lib/                 伺服器端共用程式（環境變數、Supabase client）
+lib/                 伺服器端共用程式
+  http.ts            錯誤代碼、統一回應格式、handler 包裝
+  validation.ts      JSON 本文與查詢字串驗證（zod）、共用欄位格式
+  pagination.ts      cursor 分頁
+  db-error.ts        資料庫錯誤轉 API 錯誤
+  auth.ts            LINE ID token 驗證、access token 簽發與驗證
+  members.ts         成員資料存取
 supabase/migrations/ 資料庫 migration，依檔名順序套用
 supabase/seed.sql    本機用的範例分類
+tests/unit/          單元測試（vitest）
 tests/db/            資料庫測試（純 SQL，不需要 Docker）
 scripts/test-db.sh   建立暫存 Postgres、套用 migration、執行資料庫測試
 ```
@@ -63,6 +70,13 @@ npx supabase link --project-ref <project-ref>
 npx supabase db push
 ```
 
+## 登入
+
+1. 前端以 `liff.getIDToken()` 取得 ID token，呼叫 `POST /api/v1/auth/line`，本文為 `{ "id_token": "..." }`。
+2. API 把 ID token 與 `LINE_LOGIN_CHANNEL_ID` 送到 LINE 的 `https://api.line.me/oauth2/v2.1/verify`，以回傳的 `sub` 當作 LINE 使用者 ID，新增或更新成員。
+3. API 回傳 1 小時有效的 access token（HS256，只含 member_id）。之後每個請求帶 `Authorization: Bearer <access_token>`。
+4. 過期或無效時回 401，前端重新走 LIFF 登入。
+
 ## 環境變數
 
 複製 `.env.example` 為 `.env.local` 填入。這些變數只放在伺服器端，不可加 `NEXT_PUBLIC_` 前綴。
@@ -80,5 +94,6 @@ npx supabase db push
 npm run dev        # 本機開發
 npm run typecheck  # TypeScript 檢查
 npm run build      # 正式建置
+npm test           # 單元測試
 npm run test:db    # 資料庫測試
 ```
