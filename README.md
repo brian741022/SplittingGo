@@ -10,7 +10,7 @@ Next.js Route Handlers（TypeScript、Node.js runtime）部署在 Vercel，資�
 | 1 | 專案骨架、資料表 migration、交易用的 Postgres function、圖片 bucket | 完成 |
 | 2 | 共通層（錯誤格式、驗證、分頁）與 LINE 登入 | 完成 |
 | 3 | 活動與成員端點 | 完成 |
-| 4 | 帳單、帳單圖片、分類、幣別端點 | 未開始 |
+| 4 | 帳單、帳單圖片、分類、幣別端點 | 完成 |
 | 5 | 結算 | 未開始 |
 | 6 | 部署與實測 | 未開始 |
 
@@ -29,6 +29,9 @@ lib/                 伺服器端共用程式
   event-members.ts   活動成員的輸出格式
   currencies.ts      可選幣別清單
   invite-code.ts     邀請碼產生
+  bills.ts           帳單的輸入驗證（均分／自訂）、輸出格式、存取
+  bill-images.ts     帳單圖片的上傳網址、存在檢查、簽名讀取網址
+  categories.ts      分類樹
 supabase/migrations/ 資料庫 migration，依檔名順序套用
 supabase/seed.sql    本機用的範例分類
 tests/unit/          單元測試（vitest）
@@ -50,6 +53,7 @@ scripts/test-db.sh   建立暫存 Postgres、套用 migration、執行資料庫�
    - `save_bill`、`delete_bill`：新增或整筆更新帳單與分攤；只有建立者可改刪。
 3. `storage`：私有 bucket `bill-images`，上限 5 MB，只收 JPEG、PNG、WebP。
 4. `event_queries`：活動與成員的查詢，集中處理可見性（非成員看不到、草稿只有主揪看得到、邀請碼只給主揪）與排序分頁。
+5. `bill_queries`：帳單查詢，分攤明細以 JSON 陣列一起回傳，幣別取自活動。
 
 資料表層也有保護，即使繞過 API 也不會寫入錯誤資料：
 
@@ -96,8 +100,21 @@ npx supabase db push
 | GET | `/api/v1/events/{event_id}/members` | 成員 |
 | PATCH | `/api/v1/events/{event_id}/members/{member_id}` | 主揪 |
 | DELETE | `/api/v1/events/{event_id}/members/{member_id}` | 主揪或本人 |
+| GET / POST | `/api/v1/events/{event_id}/bills` | 成員 |
+| GET | `/api/v1/bills/{bill_id}` | 成員 |
+| PUT / DELETE | `/api/v1/bills/{bill_id}` | 帳單建立者 |
+| POST | `/api/v1/events/{event_id}/bill-images` | 成員 |
+| GET | `/api/v1/categories` | 登入者 |
+| GET | `/api/v1/currencies` | 登入者 |
 
 非成員一律回 404（不透露活動是否存在），是成員但權限不足回 403。
+
+## 帳單圖片上傳流程
+
+1. `POST /api/v1/events/{event_id}/bill-images`，本文 `{ "content_type": "image/jpeg" }`，取得 `image_path`、`upload_url`、`token`。
+2. 前端用 Supabase 的 `storage.from("bill-images").uploadToSignedUrl(image_path, token, file)` 直接上傳（或 PUT 到 `upload_url`），不經過 Vercel。
+3. 新增或更新帳單時帶上 `image_path`；API 會確認檔案已上傳且屬於同一活動。
+4. 讀取帳單時 `image_url` 是 10 分鐘有效的簽名網址。更換或刪除帳單時，舊圖片會一併刪除。
 
 ## 環境變數
 

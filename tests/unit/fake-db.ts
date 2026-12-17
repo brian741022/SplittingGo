@@ -7,8 +7,35 @@ export function createFakeDb() {
   const calls: Array<{ fn: string; args: Record<string, unknown> }> = [];
   const tableCalls: Array<{ table: string; op: string; values?: unknown; filters: unknown[] }> = [];
   let tableResult: Result = { data: null, error: null };
+  const storageCalls: Array<{ op: string; args: unknown[] }> = [];
+  const uploaded = new Set<string>();
+
+  const storage = {
+    from(_bucket: string) {
+      const record = (op: string, args: unknown[]) => storageCalls.push({ op, args });
+      return {
+        async createSignedUploadUrl(path: string) {
+          record("createSignedUploadUrl", [path]);
+          return { data: { path, signedUrl: `https://storage.test/upload/${path}?token=t`, token: "t" }, error: null };
+        },
+        async exists(path: string) {
+          record("exists", [path]);
+          return uploaded.has(path) ? { data: true, error: null } : { data: false, error: { status: 404 } };
+        },
+        async createSignedUrls(paths: string[], ttl: number) {
+          record("createSignedUrls", [paths, ttl]);
+          return { data: paths.map((path) => ({ path, signedUrl: `https://storage.test/sign/${path}`, error: null })), error: null };
+        },
+        async remove(paths: string[]) {
+          record("remove", [paths]);
+          return { data: [], error: null };
+        },
+      };
+    },
+  };
 
   const client = {
+    storage,
     rpc(fn: string, args: Record<string, unknown>) {
       calls.push({ fn, args });
       const handler = handlers.get(fn);
@@ -32,6 +59,9 @@ export function createFakeDb() {
           return builder;
         };
       }
+      // 不呼叫 single() 直接 await 查詢時，回傳 tableResult
+      builder.then = (resolve: (r: Result) => unknown, reject?: (e: unknown) => unknown) =>
+        Promise.resolve(tableResult).then(resolve, reject);
       builder.single = () => Promise.resolve(tableResult);
       builder.maybeSingle = () => Promise.resolve(tableResult);
       return builder;
@@ -42,6 +72,8 @@ export function createFakeDb() {
     client,
     calls,
     tableCalls,
+    storageCalls,
+    uploaded,
     on(fn: string, handler: RpcHandler | Result) {
       handlers.set(fn, typeof handler === "function" ? handler : () => handler);
     },
@@ -53,6 +85,8 @@ export function createFakeDb() {
       calls.length = 0;
       tableCalls.length = 0;
       tableResult = { data: null, error: null };
+      storageCalls.length = 0;
+      uploaded.clear();
     },
   };
 }
