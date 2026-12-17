@@ -11,7 +11,7 @@ Next.js Route Handlers（TypeScript、Node.js runtime）部署在 Vercel，資�
 | 2 | 共通層（錯誤格式、驗證、分頁）與 LINE 登入 | 完成 |
 | 3 | 活動與成員端點 | 完成 |
 | 4 | 帳單、帳單圖片、分類、幣別端點 | 完成 |
-| 5 | 結算 | 未開始 |
+| 5 | 結算 | 完成 |
 | 6 | 部署與實測 | 未開始 |
 
 ## 目錄
@@ -32,6 +32,7 @@ lib/                 伺服器端共用程式
   bills.ts           帳單的輸入驗證（均分／自訂）、輸出格式、存取
   bill-images.ts     帳單圖片的上傳網址、存在檢查、簽名讀取網址
   categories.ts      分類樹
+  settlement.ts      結算計算（純函式：分數累加、餘數分配、轉帳建議）
 supabase/migrations/ 資料庫 migration，依檔名順序套用
 supabase/seed.sql    本機用的範例分類
 tests/unit/          單元測試（vitest）
@@ -54,6 +55,7 @@ scripts/test-db.sh   建立暫存 Postgres、套用 migration、執行資料庫�
 3. `storage`：私有 bucket `bill-images`，上限 5 MB，只收 JPEG、PNG、WebP。
 4. `event_queries`：活動與成員的查詢，集中處理可見性（非成員看不到、草稿只有主揪看得到、邀請碼只給主揪）與排序分頁。
 5. `bill_queries`：帳單查詢，分攤明細以 JSON 陣列一起回傳，幣別取自活動。
+6. `settlement_data`：一次取齊結算需要的成員、帳單與分攤；計算在 API 進行，結果不寫入資料庫。
 
 資料表層也有保護，即使繞過 API 也不會寫入錯誤資料：
 
@@ -106,8 +108,20 @@ npx supabase db push
 | POST | `/api/v1/events/{event_id}/bill-images` | 成員 |
 | GET | `/api/v1/categories` | 登入者 |
 | GET | `/api/v1/currencies` | 登入者 |
+| GET | `/api/v1/events/{event_id}/settlement` | 成員 |
 
 非成員一律回 404（不透露活動是否存在），是成員但權限不足回 403。
+
+## 結算
+
+`GET /api/v1/events/{event_id}/settlement` 每次即時計算：
+
+1. 加總每人的應分攤金額。均分帳單以「總額 ÷ 人數」的分數（BigInt）累加，不用浮點數，也不先取整。
+2. 每人捨去小數，差額為餘數。
+3. 有小數的人依已付款由少到多（沒付過款排最前）、再依 member_id 排序，依序各多負擔 1 個最小單位，直到餘數分完。
+4. 餘額 = 已付款 − 應分攤；轉帳建議每次讓欠最多的人轉給應收最多的人，最多 n − 1 筆。
+
+帳單異動後，餘數可能改由其他人負擔。不記錄是否已還款。
 
 ## 帳單圖片上傳流程
 
