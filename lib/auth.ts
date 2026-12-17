@@ -5,7 +5,7 @@ import { ApiError } from "./http";
 
 const ISSUER = "splittinggo";
 const AUDIENCE = "splittinggo-api";
-export const ACCESS_TOKEN_TTL_SECONDS = 60 * 60;
+export const ACCESS_TOKEN_TTL_SECONDS = 8 * 60 * 60;
 
 const LINE_VERIFY_URL = "https://api.line.me/oauth2/v2.1/verify";
 

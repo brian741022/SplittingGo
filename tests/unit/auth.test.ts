@@ -16,13 +16,13 @@ describe("access token", () => {
     await expect(requireMemberId(bearer(token))).resolves.toBe(42);
   });
 
-  it("expires after one hour", async () => {
+  it("expires after eight hours", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-16T00:00:00Z"));
     const token = await signAccessToken(1);
-    vi.setSystemTime(new Date("2026-12-16T00:59:00Z"));
+    vi.setSystemTime(new Date("2026-12-16T07:59:00Z"));
     await expect(verifyAccessToken(token)).resolves.toBe(1);
-    vi.setSystemTime(new Date("2026-12-16T01:00:01Z"));
+    vi.setSystemTime(new Date("2026-12-16T08:00:01Z"));
     await expect(verifyAccessToken(token)).rejects.toMatchObject({ code: "UNAUTHENTICATED" });
   });
 
