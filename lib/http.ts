@@ -131,3 +131,11 @@ export function handler<C = unknown>(fn: Handler<C>): Handler<C> {
     }
   };
 }
+
+/** 時間一律輸出為 UTC 的 ISO 8601，到秒，例如 2026-12-15T06:15:00Z */
+export function isoUtc(value: string): string;
+export function isoUtc(value: string | null): string | null;
+export function isoUtc(value: string | null): string | null {
+  if (value === null) return null;
+  return new Date(value).toISOString().replace(/\.\d{3}Z$/, "Z");
+}

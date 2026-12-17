@@ -9,7 +9,7 @@ Next.js Route Handlers（TypeScript、Node.js runtime）部署在 Vercel，資�
 | --- | --- | --- |
 | 1 | 專案骨架、資料表 migration、交易用的 Postgres function、圖片 bucket | 完成 |
 | 2 | 共通層（錯誤格式、驗證、分頁）與 LINE 登入 | 完成 |
-| 3 | 活動與成員端點 | 未開始 |
+| 3 | 活動與成員端點 | 完成 |
 | 4 | 帳單、帳單圖片、分類、幣別端點 | 未開始 |
 | 5 | 結算 | 未開始 |
 | 6 | 部署與實測 | 未開始 |
@@ -25,6 +25,10 @@ lib/                 伺服器端共用程式
   db-error.ts        資料庫錯誤轉 API 錯誤
   auth.ts            LINE ID token 驗證、access token 簽發與驗證
   members.ts         成員資料存取
+  events.ts          活動的輸入驗證、輸出格式、權限檢查
+  event-members.ts   活動成員的輸出格式
+  currencies.ts      可選幣別清單
+  invite-code.ts     邀請碼產生
 supabase/migrations/ 資料庫 migration，依檔名順序套用
 supabase/seed.sql    本機用的範例分類
 tests/unit/          單元測試（vitest）
@@ -45,6 +49,7 @@ scripts/test-db.sh   建立暫存 Postgres、套用 migration、執行資料庫�
    - `set_event_host`、`remove_event_member`：檢查最後一位主揪與帳單紀錄。
    - `save_bill`、`delete_bill`：新增或整筆更新帳單與分攤；只有建立者可改刪。
 3. `storage`：私有 bucket `bill-images`，上限 5 MB，只收 JPEG、PNG、WebP。
+4. `event_queries`：活動與成員的查詢，集中處理可見性（非成員看不到、草稿只有主揪看得到、邀請碼只給主揪）與排序分頁。
 
 資料表層也有保護，即使繞過 API 也不會寫入錯誤資料：
 
@@ -76,6 +81,23 @@ npx supabase db push
 2. API 把 ID token 與 `LINE_LOGIN_CHANNEL_ID` 送到 LINE 的 `https://api.line.me/oauth2/v2.1/verify`，以回傳的 `sub` 當作 LINE 使用者 ID，新增或更新成員。
 3. API 回傳 1 小時有效的 access token（HS256，只含 member_id）。之後每個請求帶 `Authorization: Bearer <access_token>`。
 4. 過期或無效時回 401，前端重新走 LIFF 登入。
+
+## 端點
+
+| 方法 | 路徑 | 權限 |
+| --- | --- | --- |
+| POST | `/api/v1/auth/line` | 公開 |
+| GET | `/api/v1/me` | 登入者 |
+| GET / POST | `/api/v1/events` | 登入者 |
+| GET | `/api/v1/events/{event_id}` | 成員；未發布時僅主揪 |
+| PATCH / DELETE | `/api/v1/events/{event_id}` | 主揪 |
+| POST | `/api/v1/events/{event_id}/invite-code` | 主揪 |
+| POST | `/api/v1/events/join` | 登入者 |
+| GET | `/api/v1/events/{event_id}/members` | 成員 |
+| PATCH | `/api/v1/events/{event_id}/members/{member_id}` | 主揪 |
+| DELETE | `/api/v1/events/{event_id}/members/{member_id}` | 主揪或本人 |
+
+非成員一律回 404（不透露活動是否存在），是成員但權限不足回 403。
 
 ## 環境變數
 
