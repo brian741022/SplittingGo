@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useCurrency, useSession } from "@/web/auth";
 import { AppShell } from "@/web/components/app-shell";
 import { ConfirmDialog } from "@/web/components/confirm-dialog";
+import { BillsTab } from "@/web/components/bills-tab";
 import { MembersTab } from "@/web/components/members-tab";
 import { PageError, PageLoading } from "@/web/components/page-state";
 import { ApiRequestError, errorMessage } from "@/web/errors";
@@ -118,6 +119,8 @@ function EventBody({
 
       {tab === "members" ? (
         <MembersTab event={event} onEventChange={onReload} />
+      ) : tab === "bills" ? (
+        <BillsTab event={event} />
       ) : (
         <section className="card py-10 text-center text-sm text-gray-500">
           {!event.is_published ? "發布後才能開始記帳" : `${TABS.find((t) => t.key === tab)?.label}功能會在下一階段加入`}

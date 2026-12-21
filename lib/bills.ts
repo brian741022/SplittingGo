@@ -93,6 +93,8 @@ export function toBill(row: BillRow, imageUrls: Map<string, string>) {
     currency: row.currency,
     total: row.total,
     content: row.content,
+    // 更新帳單時要原樣送回 image_path 才會保留圖片，所以也回傳路徑
+    image_path: row.image_path,
     image_url: row.image_path ? (imageUrls.get(row.image_path) ?? null) : null,
     split_mode: row.is_equal ? "equal" : "custom",
     shares: row.shares,
