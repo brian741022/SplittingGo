@@ -101,3 +101,26 @@ export interface ImageUpload {
   upload_url: string;
   token: string;
 }
+
+export interface Balance {
+  member_id: number;
+  /** 已付款總額 */
+  paid: number;
+  /** 應分攤總額（已取整） */
+  owed: number;
+  /** 正數應收、負數應付 */
+  balance: number;
+}
+
+export interface Transfer {
+  from_member_id: number;
+  to_member_id: number;
+  amount: number;
+}
+
+export interface Settlement {
+  currency: string;
+  total: number;
+  balances: Balance[];
+  transfers: Transfer[];
+}

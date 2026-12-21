@@ -141,7 +141,7 @@ npx supabase db push
 | 2 | 我的活動、建立／編輯／發布／刪除活動 | 完成 |
 | 3 | 成員分頁、邀請分享（shareTargetPicker）、加入活動 | 完成 |
 | 4 | 帳單列表、新增／編輯／明細、圖片上傳 | 完成 |
-| 5 | 結算分頁與整體實測 | 未開始 |
+| 5 | 結算分頁（實測待 LIFF App 建立後進行） | 完成 |
 
 ```
 app/                 頁面
@@ -164,6 +164,7 @@ web/                 前端共用程式（只在瀏覽器執行）
   invite.ts          邀請連結（https://liff.line.me/{LIFF ID}/join?code=）與分享用的 Flex 訊息
   clipboard.ts       複製文字（Clipboard API 不能用時改用選取複製）
   bill-form.ts       帳單表單檢查（均分／自訂合計）、送出格式
+  settlement.ts      結算顯示：我的狀態、和自己有關的轉帳排前面
   image.ts           圖片壓縮（超過 1.5 MB 或格式不支援時轉 JPEG）與直接上傳到 Storage
   components/        共用元件（頁面外框、表單欄位、分類選擇、確認視窗、列表載入）
 ```
