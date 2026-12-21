@@ -36,9 +36,14 @@ export default function HomePage() {
   return (
     <AppShell title="我的活動">
       <div className="space-y-4">
-        <Link href="/events/new" className="btn-primary w-full">
-          ＋ 建立活動
-        </Link>
+        <div className="grid grid-cols-2 gap-2">
+          <Link href="/events/new" className="btn-primary px-3">
+            ＋ 建立活動
+          </Link>
+          <Link href="/join" className="btn-secondary px-3">
+            輸入邀請碼
+          </Link>
+        </div>
 
         <div className="flex items-center gap-2">
           {(["all", "draft"] as const).map((s) => (
