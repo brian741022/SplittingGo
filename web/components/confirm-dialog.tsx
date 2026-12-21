@@ -41,9 +41,9 @@ export function ConfirmDialog({
     >
       <div className="space-y-3 p-5">
         <h2 className="text-lg font-semibold">{title}</h2>
-        {children && <div className="text-sm text-gray-600">{children}</div>}
+        {children && <div className="text-sm text-ink/80">{children}</div>}
       </div>
-      <div className="flex gap-2 border-t border-gray-100 p-3">
+      <div className="flex gap-2 border-t border-edge p-3">
         <button type="button" className="btn-secondary flex-1" disabled={busy} onClick={onCancel}>
           取消
         </button>

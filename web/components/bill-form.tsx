@@ -127,7 +127,7 @@ export function BillForm({
       </Field>
 
       <Field label="分攤方式" error={errors.split ?? errors.shares ?? errors["split.member_ids"]}>
-        <div className="flex rounded-xl bg-gray-200 p-1" role="tablist">
+        <div className="flex rounded-xl bg-edge p-1" role="tablist">
           {(
             [
               ["equal", "均分"],
@@ -135,7 +135,7 @@ export function BillForm({
             ] as const
           ).map(([mode, label]) => (
             <button key={mode} type="button" role="tab" aria-selected={values.mode === mode} onClick={() => set("mode", mode)}
-              className={`flex-1 rounded-lg py-2 text-sm font-medium ${values.mode === mode ? "bg-white shadow-sm" : "text-gray-600"}`}>
+              className={`flex-1 rounded-lg py-2 text-sm font-medium ${values.mode === mode ? "bg-white shadow-sm" : "text-ink/80"}`}>
               {label}
             </button>
           ))}
@@ -144,15 +144,15 @@ export function BillForm({
         {values.mode === "equal" ? (
           <div className="card space-y-1 p-2">
             <div className="flex items-center justify-between px-2 py-1 text-sm">
-              <span className="text-gray-500">{preview ? `每人約 ${preview}，實際以結算為準` : "勾選分攤的人"}</span>
-              <button type="button" className="text-line-dark"
+              <span className="text-muted">{preview ? `每人約 ${preview}，實際以結算為準` : "勾選分攤的人"}</span>
+              <button type="button" className="text-brand-dark"
                 onClick={() => set("member_ids", values.member_ids.length === allIds.length ? [] : allIds)}>
                 {values.member_ids.length === allIds.length ? "全不選" : "全選"}
               </button>
             </div>
             {members.map((m) => (
-              <label key={m.member_id} className="flex items-center gap-3 rounded-lg px-2 py-2 active:bg-gray-50">
-                <input type="checkbox" className="size-5 accent-line" checked={values.member_ids.includes(m.member_id)}
+              <label key={m.member_id} className="flex items-center gap-3 rounded-lg px-2 py-2 active:bg-sand">
+                <input type="checkbox" className="size-5 accent-brand" checked={values.member_ids.includes(m.member_id)}
                   onChange={() => toggleMember(m.member_id)} />
                 <Avatar member={m} size="sm" />
                 <span className="flex-1 truncate">{m.display_name}</span>
@@ -171,7 +171,7 @@ export function BillForm({
                   onChange={(e) => set("charges", { ...values.charges, [m.member_id]: e.target.value })} />
               </label>
             ))}
-            <p className={`px-2 pt-1 text-right text-sm ${summary.diff === 0 ? "text-line-dark" : "text-gray-500"}`}>
+            <p className={`px-2 pt-1 text-right text-sm ${summary.diff === 0 ? "text-brand-dark" : "text-muted"}`}>
               合計 {formatAmount(summary.sum, currency)}
               {summary.diff !== null && summary.diff !== 0 &&
                 `，${summary.diff > 0 ? "還差" : "多了"} ${formatAmount(Math.abs(summary.diff), currency)}`}
@@ -203,10 +203,10 @@ export function BillForm({
               <img src={image.kind === "new" ? image.preview : image.url!} alt="帳單照片"
                 className="size-20 rounded-xl object-cover" />
             ) : (
-              <span className="flex size-20 items-center justify-center rounded-xl bg-gray-100 text-xs text-gray-400">已附圖</span>
+              <span className="flex size-20 items-center justify-center rounded-xl bg-sand text-xs text-muted">已附圖</span>
             )}
             <div className="flex flex-col gap-1 text-sm">
-              <button type="button" className="text-line-dark" onClick={() => fileInput.current?.click()}>
+              <button type="button" className="text-brand-dark" onClick={() => fileInput.current?.click()}>
                 更換
               </button>
               <button type="button" className="text-red-600" onClick={() => setImage({ kind: "none" })}>

@@ -109,9 +109,9 @@ export function EventForm({
 
       <Field label="分類" error={errors.category_ids} hint={`可複選，最多 ${MAX_CATEGORIES} 個`}>
         {categories.loading ? (
-          <p className="text-sm text-gray-400">載入分類中…</p>
+          <p className="text-sm text-muted">載入分類中…</p>
         ) : categories.error ? (
-          <button type="button" className="text-sm text-line-dark underline" onClick={() => void categories.reload()}>
+          <button type="button" className="text-sm text-brand-dark underline" onClick={() => void categories.reload()}>
             分類載入失敗，點這裡重試
           </button>
         ) : (

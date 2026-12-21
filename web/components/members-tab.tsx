@@ -69,12 +69,12 @@ export function MembersTab({ event, onEventChange }: { event: EventItem; onEvent
         (event.is_published && inviteCode ? (
           <InviteCard event={{ ...event, invite_code: inviteCode }} onCodeChange={setInviteCode} />
         ) : (
-          <p className="card text-sm text-gray-500">發布揪團後就能分享邀請連結給團員。</p>
+          <p className="card text-sm text-muted">發布揪團後就能分享邀請連結給團員。</p>
         ))}
 
       {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
-      <ul className="card divide-y divide-gray-100 p-0">
+      <ul className="card divide-y divide-edge p-0">
         {members.items.map((member) => {
           const isMe = member.member_id === me.member_id;
           return (
@@ -82,12 +82,12 @@ export function MembersTab({ event, onEventChange }: { event: EventItem; onEvent
               <Avatar member={member} />
               <span className="flex-1 truncate">
                 {member.display_name}
-                {isMe && <span className="ml-1 text-sm text-gray-400">（你）</span>}
+                {isMe && <span className="ml-1 text-sm text-muted">（你）</span>}
               </span>
-              {member.is_host && <span className="badge bg-line-light text-line-dark">主揪</span>}
+              {member.is_host && <span className="badge bg-brand-light text-brand-dark">主揪</span>}
               {event.is_host && (
                 <button type="button" aria-label={`管理 ${member.display_name}`} onClick={() => setSelected(member)}
-                  className="rounded-full p-1.5 text-gray-400 active:bg-gray-100">
+                  className="rounded-full p-1.5 text-muted active:bg-sand">
                   <svg viewBox="0 0 24 24" className="size-5" fill="currentColor">
                     <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
                   </svg>

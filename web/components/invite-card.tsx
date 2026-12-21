@@ -81,9 +81,9 @@ export function InviteCard({ event, onCodeChange }: { event: EventItem; onCodeCh
     <section className="card space-y-3">
       <div className="flex items-baseline justify-between">
         <h2 className="font-semibold">邀請成員</h2>
-        <span className="font-mono text-sm tracking-wider text-gray-500">{code}</span>
+        <span className="font-mono text-sm tracking-wider text-muted">{code}</span>
       </div>
-      <p className="break-all rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-500 select-all">{url}</p>
+      <p className="break-all rounded-lg bg-sand px-3 py-2 text-xs text-muted select-all">{url}</p>
       <button type="button" className="btn-primary w-full" onClick={() => void share()}>
         分享到 LINE
       </button>
@@ -99,18 +99,18 @@ export function InviteCard({ event, onCodeChange }: { event: EventItem; onCodeCh
         <div className="flex flex-col items-center gap-2 py-2">
           {qr ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={qr} alt="加入揪團的 QR Code" className="size-56 rounded-lg border border-gray-100" />
+            <img src={qr} alt="加入揪團的 QR Code" className="size-56 rounded-lg border border-edge" />
           ) : (
-            <span className="flex size-56 items-center justify-center text-sm text-gray-400">產生中…</span>
+            <span className="flex size-56 items-center justify-center text-sm text-muted">產生中…</span>
           )}
-          <p className="text-xs text-gray-500">請團員用 LINE 掃描，就會直接加入</p>
+          <p className="text-xs text-muted">請團員用 LINE 掃描，就會直接加入</p>
         </div>
       )}
-      <button type="button" className="w-full text-center text-sm text-gray-500 underline"
+      <button type="button" className="w-full text-center text-sm text-muted underline"
         onClick={() => setConfirmRegenerate(true)}>
         重新產生邀請碼
       </button>
-      {notice && <p className="text-center text-sm text-line-dark" role="status">{notice}</p>}
+      {notice && <p className="text-center text-sm text-brand-dark" role="status">{notice}</p>}
       {error && <p className="text-center text-sm text-red-600">{error}</p>}
 
       <ConfirmDialog open={confirmRegenerate} title="重新產生邀請碼？" confirmLabel="重新產生" busy={busy}

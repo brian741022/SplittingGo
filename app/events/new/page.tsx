@@ -13,7 +13,7 @@ export default function NewEventPage() {
   const router = useRouter();
   return (
     <AppShell title="建立揪團" backHref="/">
-      <p className="mb-4 text-sm text-gray-500">建立後先存成草稿，只有你看得到。編輯完成再發布給成員。</p>
+      <p className="mb-4 text-sm text-muted">建立後先存成草稿，只有你看得到。編輯完成再發布給成員。</p>
       <EventForm
         initial={emptyEventForm()}
         submitLabel="建立揪團"

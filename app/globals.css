@@ -1,43 +1,70 @@
 @import "tailwindcss";
 
 @theme {
-  /* LINE 品牌綠 */
-  --color-line: #06c755;
-  --color-line-dark: #05a647;
-  --color-line-light: #e6f9ee;
+  /* 夕陽公路：珊瑚橘主色、暖陽黃點綴、深海藍文字、米色底 */
+  --color-brand: #ff6b4a;
+  --color-brand-dark: #e5502f;
+  --color-brand-light: #ffe6d9;
+  --color-sun: #ffb547;
+  --color-ink: #173a4f;
+  --color-sand: #fff6ec;
+  --color-edge: #f1dccb;
+  --color-muted: #7a8b96;
+  --font-display: "Huninn", ui-rounded, "PingFang TC", "Noto Sans TC", sans-serif;
 }
 
 html,
 body {
-  @apply bg-gray-50 text-gray-900 antialiased;
+  @apply bg-sand text-ink antialiased;
 }
 
 @layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  /* 夕陽漸層，用在首頁橫幅與揪團封面 */
+  .bg-sunset {
+    background-image: linear-gradient(160deg, #ff8a5b, #ffc46b);
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-line px-5 py-3 font-semibold text-white
-      transition active:bg-line-dark disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 font-display text-white
+      shadow-[0_6px_16px_rgba(255,107,74,0.3)] transition active:bg-brand-dark disabled:opacity-50 disabled:shadow-none;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3
-      font-semibold text-gray-700 transition active:bg-gray-100 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-edge bg-white px-5 py-3
+      font-display text-ink transition active:bg-sand disabled:opacity-50;
   }
   .card {
-    @apply rounded-2xl bg-white p-4 shadow-sm;
+    @apply rounded-[20px] bg-white p-4 shadow-[0_4px_14px_rgba(23,58,79,0.06)];
   }
 }
 
 @layer components {
   .input {
-    @apply block w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-base outline-none
-      focus:border-line focus:ring-2 focus:ring-line/30 disabled:bg-gray-100 disabled:text-gray-500;
+    @apply block w-full rounded-xl border-[1.5px] border-edge bg-white px-3 py-2.5 text-base outline-none
+      focus:border-brand focus:ring-2 focus:ring-brand/25 disabled:bg-gray-100 disabled:text-gray-500;
   }
   .chip {
-    @apply inline-flex items-center rounded-full border border-gray-300 bg-white px-3 py-1 text-sm text-gray-700;
+    @apply inline-flex items-center rounded-full border-[1.5px] border-edge bg-white px-3.5 py-1.5 text-sm text-muted;
   }
   .chip-active {
-    @apply border-line bg-line-light text-line-dark;
+    @apply border-ink bg-ink text-white;
   }
   .badge {
-    @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-bold;
+  }
+  /* 卡片右側的登機證票根：虛線分隔與上下半圓缺口 */
+  .ticket-stub {
+    @apply relative flex w-22 shrink-0 flex-col items-center justify-center border-l-2 border-dashed border-edge;
+  }
+  .ticket-stub::before,
+  .ticket-stub::after {
+    @apply absolute -left-2.5 size-[18px] rounded-full bg-sand content-[''];
+  }
+  .ticket-stub::before {
+    @apply -top-[9px];
+  }
+  .ticket-stub::after {
+    @apply -bottom-[9px];
   }
 }

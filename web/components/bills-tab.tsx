@@ -32,7 +32,7 @@ export function BillsTab({ event }: { event: EventItem }) {
   );
 
   if (!event.is_published) {
-    return <p className="card py-10 text-center text-sm text-gray-500">發布後才能開始記帳</p>;
+    return <p className="card py-10 text-center text-sm text-muted">發布後才能開始記帳</p>;
   }
 
   return (
@@ -53,11 +53,11 @@ export function BillsTab({ event }: { event: EventItem }) {
       </div>
 
       {bills.items.length === 0 && bills.done && !bills.error ? (
-        <p className="card py-10 text-center text-sm text-gray-500">
+        <p className="card py-10 text-center text-sm text-muted">
           {filter === "all" ? "還沒有帳單，按右下角新增第一筆" : "沒有符合條件的帳單"}
         </p>
       ) : (
-        <ul className="card divide-y divide-gray-100 p-0">
+        <ul className="card divide-y divide-edge p-0">
           {bills.items.map((bill) => (
             <li key={bill.bill_id}>
               <BillCard bill={bill} payer={byId.get(bill.payer_id)} currency={currency} myId={me.member_id} />
@@ -69,8 +69,11 @@ export function BillsTab({ event }: { event: EventItem }) {
         onLoadMore={bills.loadMore} onRetry={bills.retry} />
 
       <Link href={`/events/${event.event_id}/bills/new`} aria-label="新增帳單"
-        className="fixed right-[max(1rem,calc(50%-15rem))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex size-14 items-center justify-center rounded-full bg-line text-3xl text-white shadow-lg active:bg-line-dark">
-        ＋
+        className="btn-primary fixed right-[max(1.25rem,calc(50%-14.75rem))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-10 px-6 py-3.5 text-base">
+        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden>
+          <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+        </svg>
+        記一筆
       </Link>
     </div>
   );

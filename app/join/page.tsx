@@ -69,11 +69,11 @@ function JoinFromLink({ code }: { code: string }) {
   }, [code]);
 
   if (!error) {
-    return <p className="py-10 text-center text-sm text-gray-500">{busy ? "正在加入揪團…" : "載入中…"}</p>;
+    return <p className="py-10 text-center text-sm text-muted">{busy ? "正在加入揪團…" : "載入中…"}</p>;
   }
   return (
     <div className="card space-y-4 text-center">
-      <p className="text-gray-700">{error}</p>
+      <p className="text-ink/80">{error}</p>
       <div className="flex justify-center gap-2">
         <button type="button" className="btn-secondary" disabled={busy} onClick={() => void join(code)}>
           重試
@@ -99,7 +99,7 @@ function JoinByCode() {
 
   return (
     <form onSubmit={submit} className="card space-y-4" noValidate>
-      <p className="text-sm text-gray-600">輸入主揪給你的邀請碼。</p>
+      <p className="text-sm text-ink/80">輸入主揪給你的邀請碼。</p>
       <Field label="邀請碼" htmlFor="code" error={error ?? undefined}>
         <input id="code" className="input font-mono tracking-wider" value={code} autoComplete="off"
           autoCapitalize="characters" maxLength={32} onChange={(e) => setCode(e.target.value)} />
