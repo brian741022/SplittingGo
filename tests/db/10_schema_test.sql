@@ -191,6 +191,12 @@ begin
     'public.save_bill(bigint,bigint,bigint,text,bigint,bigint,boolean,jsonb,text,text)', 'execute'), 'auth cannot call fn');
   perform pg_temp.assert(has_function_privilege('service_role', 'public.create_event(bigint,text,text,text,date,date,time,time,bigint[],text)', 'execute'), 'service_role can call');
   perform pg_temp.assert(has_function_privilege('service_role', 'public._assert_categories(bigint[])', 'execute'), 'service_role helper');
+  perform pg_temp.assert((select bool_and(has_table_privilege('service_role', c.oid, 'select,insert,update,delete'))
+                          from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'r'),
+                         'service_role can read and write every table');
+  perform pg_temp.assert((select bool_and(has_sequence_privilege('service_role', c.oid, 'usage'))
+                          from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'S'),
+                         'service_role can use every sequence');
   perform pg_temp.assert((select not public and file_size_limit = 5242880 from storage.buckets where id = 'bill-images'),
                          'private bucket');
 end;
