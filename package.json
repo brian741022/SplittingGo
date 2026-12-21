@@ -15,6 +15,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@line/liff": "^2.32.1",
     "@supabase/supabase-js": "^2.120.1",
     "jose": "^6.3.1",
     "next": "^16.5.2",
@@ -24,9 +25,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "supabase": "^3.6.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   }

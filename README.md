@@ -1,4 +1,4 @@
-# SplittingGo API（揪團分帳）
+# SplittingGo（揪團分帳）
 
 Next.js Route Handlers（TypeScript、Node.js runtime）部署在 Vercel，資料存在 Supabase Postgres。
 前端只呼叫這個 API，API 驗證 LINE 身分與權限後才存取資料庫。
@@ -130,9 +130,39 @@ npx supabase db push
 3. 新增或更新帳單時帶上 `image_path`；API 會確認檔案已上傳且屬於同一活動。
 4. 讀取帳單時 `image_url` 是 10 分鐘有效的簽名網址。更換或刪除帳單時，舊圖片會一併刪除。
 
+## 前端（LINE LIFF）
+
+前端與 API 放在同一個 Next.js 專案、同一個網域，頁面只在 LINE LIFF 裡開啟，全部在瀏覽器端執行。規格見前端頁面規劃文件。
+
+| 階段 | 內容 | 狀態 |
+| --- | --- | --- |
+| 1 | 骨架：LIFF 登入、API 呼叫共用層、Tailwind 版面 | 完成 |
+| 2 | 我的活動、建立／編輯／發布／刪除活動 | 未開始 |
+| 3 | 成員分頁、邀請分享（shareTargetPicker）、加入活動 | 未開始 |
+| 4 | 帳單列表、新增／編輯／明細、圖片上傳 | 未開始 |
+| 5 | 結算分頁與整體實測 | 未開始 |
+
+```
+app/                 頁面（layout、首頁、找不到頁面）
+web/                 前端共用程式（只在瀏覽器執行）
+  auth.tsx           AuthProvider：LIFF 初始化、換 access token、提供 useSession()
+  liff.ts            LIFF SDK 初始化、跳轉登入（防無限迴圈）、檢查 ID token 效期
+  api-client.ts      API 呼叫：帶 token、解析 data／next_cursor、401 自動重新登入一次
+  errors.ts          錯誤代碼對應的中文說明
+  money.ts           金額顯示與輸入換算（依幣別小數位數）
+  session.ts         access token 存在 sessionStorage
+  components/        共用元件（頁面外框、頭像、載入與錯誤畫面）
+```
+
+登入流程：任何頁面開啟時先 `liff.init()`；未登入就 `liff.login()` 並回到原頁。
+有 access token 就直接用，沒有或收到 401 時用 `liff.getIDToken()` 呼叫 `POST /api/v1/auth/line` 換新的；
+ID token 已過期或被拒時，登出 LIFF 再重新登入。
+
 ## 環境變數
 
-複製 `.env.example` 為 `.env.local` 填入。這些變數只放在伺服器端，不可加 `NEXT_PUBLIC_` 前綴。
+複製 `.env.example` 為 `.env.local` 填入。
+
+伺服器端變數不可加 `NEXT_PUBLIC_` 前綴：
 
 | 變數 | 用途 |
 | --- | --- |
@@ -140,6 +170,12 @@ npx supabase db push
 | `SUPABASE_SECRET_KEY` | 伺服器存取資料庫，會略過 RLS |
 | `LINE_LOGIN_CHANNEL_ID` | 驗證 LINE ID token |
 | `SESSION_JWT_SECRET` | 簽發 access token |
+
+前端公開設定（會打包進網頁）：
+
+| 變數 | 用途 |
+| --- | --- |
+| `NEXT_PUBLIC_LIFF_ID` | LINE Developers 後台 LIFF App 的 LIFF ID |
 
 ## 指令
 
