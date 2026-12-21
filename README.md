@@ -137,13 +137,16 @@ npx supabase db push
 | 階段 | 內容 | 狀態 |
 | --- | --- | --- |
 | 1 | 骨架：LIFF 登入、API 呼叫共用層、Tailwind 版面 | 完成 |
-| 2 | 我的活動、建立／編輯／發布／刪除活動 | 未開始 |
+| 2 | 我的活動、建立／編輯／發布／刪除活動 | 完成 |
 | 3 | 成員分頁、邀請分享（shareTargetPicker）、加入活動 | 未開始 |
 | 4 | 帳單列表、新增／編輯／明細、圖片上傳 | 未開始 |
 | 5 | 結算分頁與整體實測 | 未開始 |
 
 ```
-app/                 頁面（layout、首頁、找不到頁面）
+app/                 頁面
+  page.tsx           我的活動（篩選草稿、分類，捲動載入）
+  events/new/        建立活動
+  events/[eventId]/  活動首頁（發布、分頁）與 edit/（編輯、刪除）
 web/                 前端共用程式（只在瀏覽器執行）
   auth.tsx           AuthProvider：LIFF 初始化、換 access token、提供 useSession()
   liff.ts            LIFF SDK 初始化、跳轉登入（防無限迴圈）、檢查 ID token 效期
@@ -151,7 +154,10 @@ web/                 前端共用程式（只在瀏覽器執行）
   errors.ts          錯誤代碼對應的中文說明
   money.ts           金額顯示與輸入換算（依幣別小數位數）
   session.ts         access token 存在 sessionStorage
-  components/        共用元件（頁面外框、頭像、載入與錯誤畫面）
+  hooks.ts           useLoad（單筆）、usePagedList（cursor 分頁）
+  event-form.ts      活動表單檢查、送出格式、編輯時只送改過的欄位
+  format.ts          日期與活動時間顯示、分類樹攤平
+  components/        共用元件（頁面外框、表單欄位、分類選擇、確認視窗、列表載入）
 ```
 
 登入流程：任何頁面開啟時先 `liff.init()`；未登入就 `liff.login()` 並回到原頁。

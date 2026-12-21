@@ -25,3 +25,19 @@ body {
     @apply rounded-2xl bg-white p-4 shadow-sm;
   }
 }
+
+@layer components {
+  .input {
+    @apply block w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-base outline-none
+      focus:border-line focus:ring-2 focus:ring-line/30 disabled:bg-gray-100 disabled:text-gray-500;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-gray-300 bg-white px-3 py-1 text-sm text-gray-700;
+  }
+  .chip-active {
+    @apply border-line bg-line-light text-line-dark;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium;
+  }
+}
