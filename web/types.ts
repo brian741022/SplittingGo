@@ -70,3 +70,34 @@ export interface EventMember extends Member {
   is_host: boolean;
   join_time: string;
 }
+
+export interface BillShare {
+  member_id: number;
+  /** 均分帳單為 null，結算時才計算 */
+  charge: number | null;
+}
+
+export interface Bill {
+  bill_id: number;
+  event_id: number;
+  title: string;
+  payer_id: number;
+  currency: string;
+  total: number;
+  content: string | null;
+  image_path: string | null;
+  /** 短效簽名網址 */
+  image_url: string | null;
+  split_mode: "equal" | "custom";
+  shares: BillShare[];
+  created_by: number;
+  create_time: string;
+  /** 從未修改過時為 null */
+  update_time: string | null;
+}
+
+export interface ImageUpload {
+  image_path: string;
+  upload_url: string;
+  token: string;
+}

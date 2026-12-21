@@ -64,6 +64,7 @@ describe("POST /events/{id}/bills", () => {
       currency: "TWD",
       total: 1000,
       content: "山腳餐廳",
+      image_path: null,
       image_url: null,
       split_mode: "equal",
       shares: [
@@ -152,7 +153,9 @@ describe("POST /events/{id}/bills", () => {
     fake.uploaded.add(IMG);
     const res = await postBill({ ...equalBody, image_path: IMG });
     expect(res.status).toBe(201);
-    expect((await res.json()).data.image_url).toBe(`https://storage.test/sign/${IMG}`);
+    const data = (await res.json()).data;
+    expect(data.image_url).toBe(`https://storage.test/sign/${IMG}`);
+    expect(data.image_path).toBe(IMG);
   });
 });
 

@@ -128,7 +128,8 @@ npx supabase db push
 1. `POST /api/v1/events/{event_id}/bill-images`，本文 `{ "content_type": "image/jpeg" }`，取得 `image_path`、`upload_url`、`token`。
 2. 前端用 Supabase 的 `storage.from("bill-images").uploadToSignedUrl(image_path, token, file)` 直接上傳（或 PUT 到 `upload_url`），不經過 Vercel。
 3. 新增或更新帳單時帶上 `image_path`；API 會確認檔案已上傳且屬於同一活動。
-4. 讀取帳單時 `image_url` 是 10 分鐘有效的簽名網址。更換或刪除帳單時，舊圖片會一併刪除。
+4. 讀取帳單時 `image_url` 是 10 分鐘有效的簽名網址，另附 `image_path`。更換或刪除帳單時，舊圖片會一併刪除。
+5. 更新帳單（PUT）時要保留圖片，就把讀到的 `image_path` 原樣送回；送 `null` 或省略會移除圖片。
 
 ## 前端（LINE LIFF）
 
@@ -139,7 +140,7 @@ npx supabase db push
 | 1 | 骨架：LIFF 登入、API 呼叫共用層、Tailwind 版面 | 完成 |
 | 2 | 我的活動、建立／編輯／發布／刪除活動 | 完成 |
 | 3 | 成員分頁、邀請分享（shareTargetPicker）、加入活動 | 完成 |
-| 4 | 帳單列表、新增／編輯／明細、圖片上傳 | 未開始 |
+| 4 | 帳單列表、新增／編輯／明細、圖片上傳 | 完成 |
 | 5 | 結算分頁與整體實測 | 未開始 |
 
 ```
@@ -147,6 +148,8 @@ app/                 頁面
   page.tsx           我的活動（篩選草稿、分類，捲動載入）
   events/new/        建立活動
   events/[eventId]/  活動首頁（發布、分頁）與 edit/（編輯、刪除）
+  events/[eventId]/bills/new/  新增帳單
+  bills/[billId]/    帳單明細（建立者可刪除）與 edit/（整筆更新）
   join/              加入活動（邀請連結 ?code= 或手動輸入）
 web/                 前端共用程式（只在瀏覽器執行）
   auth.tsx           AuthProvider：LIFF 初始化、換 access token、提供 useSession()
@@ -160,6 +163,8 @@ web/                 前端共用程式（只在瀏覽器執行）
   format.ts          日期與活動時間顯示、分類樹攤平
   invite.ts          邀請連結（https://liff.line.me/{LIFF ID}/join?code=）與分享用的 Flex 訊息
   clipboard.ts       複製文字（Clipboard API 不能用時改用選取複製）
+  bill-form.ts       帳單表單檢查（均分／自訂合計）、送出格式
+  image.ts           圖片壓縮（超過 1.5 MB 或格式不支援時轉 JPEG）與直接上傳到 Storage
   components/        共用元件（頁面外框、表單欄位、分類選擇、確認視窗、列表載入）
 ```
 

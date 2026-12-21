@@ -82,3 +82,16 @@ export function usePagedList<T>(loadPage: (cursor: string | null) => Promise<Lis
 
   return { items, loading, done, error, loadMore, retry };
 }
+
+/** 一次取回全部頁的列表（成員名單這類數量有限的資料） */
+export async function loadAll<T>(loadPage: (cursor: string | null) => Promise<ListPage<T>>): Promise<T[]> {
+  const items: T[] = [];
+  let cursor: string | null = null;
+  for (let i = 0; i < 50; i++) {
+    const page: ListPage<T> = await loadPage(cursor);
+    items.push(...page.data);
+    if (!page.next_cursor) break;
+    cursor = page.next_cursor;
+  }
+  return items;
+}
