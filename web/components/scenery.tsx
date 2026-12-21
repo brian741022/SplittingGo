@@ -20,11 +20,27 @@ export function Ridges({ className }: { className?: string }) {
   );
 }
 
+/** App 標誌：公路通往夕陽（與 app/icon.svg 相同） */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <circle cx="12" cy="12" r="11" fill="var(--color-brand)" />
-      <path d="M5 16l4-5 3 3 3-5 4 7z" fill="#fff" />
+    <svg viewBox="0 0 100 100" className={className} aria-hidden>
+      <defs>
+        <linearGradient id="logo-sky" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0" stopColor="#ff7a52" />
+          <stop offset="1" stopColor="#ffc46b" />
+        </linearGradient>
+        <clipPath id="logo-clip">
+          <rect width="100" height="100" rx="24" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#logo-clip)">
+        <rect width="100" height="100" fill="url(#logo-sky)" />
+        <circle cx="50" cy="45" r="19" fill="#fff6ec" />
+        <path d="M0 56l18-10 14 6 18-12 20 12 12-6 18 10z" fill="#e8693f" />
+        <rect x="0" y="56" width="100" height="44" fill="#173a4f" />
+        <path d="M44 56h12l14 44H30z" fill="#ff6b4a" />
+        <path d="M50 60v5M50 71v7M50 85v10" stroke="#fff6ec" strokeWidth={3} strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
