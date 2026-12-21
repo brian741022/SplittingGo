@@ -200,6 +200,14 @@ LIFF App 需要在 LINE Developers 後台開啟 shareTargetPicker。
 | --- | --- |
 | `NEXT_PUBLIC_LIFF_ID` | LINE Developers 後台 LIFF App 的 LIFF ID |
 
+### 部署檢查
+
+`GET /api/v1/health` 不需登入，用來確認部署是否設定完成。只回報環境變數「有沒有設」，以及能否連上資料庫（呼叫 `event_access`）與 Storage bucket `bill-images`；錯誤只回代碼，不回訊息或任何值。全部正常回 200，否則回 503。
+
+```json
+{ "data": { "ok": true, "checks": { "env": { "SUPABASE_URL": true, "SUPABASE_SECRET_KEY": true, "LINE_LOGIN_CHANNEL_ID": true, "SESSION_JWT_SECRET": true }, "database": "ok", "storage": "ok" } } }
+```
+
 ## 指令
 
 ```bash
