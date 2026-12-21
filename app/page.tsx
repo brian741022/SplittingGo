@@ -34,16 +34,11 @@ export default function HomePage() {
   const filtered = status !== "all" || categoryId !== null;
 
   return (
-    <AppShell title="我的活動">
+    <AppShell title="我的揪團">
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-2">
-          <Link href="/events/new" className="btn-primary px-3">
-            ＋ 建立活動
-          </Link>
-          <Link href="/join" className="btn-secondary px-3">
-            輸入邀請碼
-          </Link>
-        </div>
+        <Link href="/events/new" className="btn-primary w-full">
+          ＋ 建立揪團
+        </Link>
 
         <div className="flex items-center gap-2">
           {(["all", "draft"] as const).map((s) => (
@@ -68,11 +63,11 @@ export default function HomePage() {
         {events.items.length === 0 && events.done && !events.error ? (
           <div className="card space-y-2 py-10 text-center text-gray-500">
             {filtered ? (
-              <p>沒有符合條件的活動</p>
+              <p>沒有符合條件的揪團</p>
             ) : (
               <>
-                <p className="font-medium text-gray-700">還沒有活動</p>
-                <p className="text-sm">建立一個活動，或請主揪把邀請連結傳給你。</p>
+                <p className="font-medium text-gray-700">還沒有揪團</p>
+                <p className="text-sm">建立一個揪團，或請主揪把邀請連結、QR Code 傳給你。</p>
               </>
             )}
           </div>
@@ -87,6 +82,12 @@ export default function HomePage() {
         )}
         <LoadMore loading={events.loading} done={events.done} error={events.error}
           onLoadMore={events.loadMore} onRetry={events.retry} />
+
+        <p className="pt-2 text-center">
+          <Link href="/help" className="text-sm text-gray-500 underline">
+            使用說明
+          </Link>
+        </p>
       </div>
     </AppShell>
   );

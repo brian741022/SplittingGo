@@ -12,11 +12,11 @@ export default function NewEventPage() {
   const { api } = useSession();
   const router = useRouter();
   return (
-    <AppShell title="建立活動" backHref="/">
+    <AppShell title="建立揪團" backHref="/">
       <p className="mb-4 text-sm text-gray-500">建立後先存成草稿，只有你看得到。編輯完成再發布給成員。</p>
       <EventForm
         initial={emptyEventForm()}
-        submitLabel="建立活動"
+        submitLabel="建立揪團"
         onSubmit={async (values) => {
           const event = await api.request<EventItem>("POST", "/events", { body: toEventPayload(values) });
           router.replace(`/events/${event.event_id}`);

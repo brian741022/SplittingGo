@@ -34,7 +34,7 @@ export default function EventPage() {
 
   return (
     <AppShell
-      title={event?.title ?? "活動"}
+      title={event?.title ?? "揪團"}
       backHref="/"
       actions={
         event?.is_host && (
@@ -101,9 +101,9 @@ function EventBody({
 
       {!event.is_published && (
         <section className="card space-y-3 border border-amber-200 bg-amber-50">
-          <p className="text-sm text-amber-900">這個活動還是草稿，只有你看得到。發布後成員才能加入和記帳。</p>
+          <p className="text-sm text-amber-900">這個揪團還是草稿，只有你看得到。發布後成員才能加入和記帳。</p>
           <button type="button" className="btn-primary w-full" onClick={() => setConfirmPublish(true)}>
-            發布活動
+            發布揪團
           </button>
           {publishError && <p className="text-sm text-red-600">{publishError}</p>}
         </section>
@@ -126,7 +126,7 @@ function EventBody({
         <SettlementTab event={event} />
       )}
 
-      <ConfirmDialog open={confirmPublish} title="發布這個活動？" confirmLabel="發布" busy={publishing}
+      <ConfirmDialog open={confirmPublish} title="發布這個揪團？" confirmLabel="發布" busy={publishing}
         onConfirm={() => void publish()} onCancel={() => setConfirmPublish(false)}>
         發布後成員可以用邀請連結加入並開始記帳。<strong className="text-gray-800">發布後不能改回草稿。</strong>
       </ConfirmDialog>

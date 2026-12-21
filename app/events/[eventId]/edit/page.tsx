@@ -50,7 +50,7 @@ export default function EditEventPage() {
   }
 
   return (
-    <AppShell title="編輯活動" backHref={backHref}>
+    <AppShell title="編輯揪團" backHref={backHref}>
       {state.loading ? (
         <PageLoading />
       ) : state.error || !state.data ? (
@@ -73,15 +73,15 @@ export default function EditEventPage() {
           <section className="space-y-2 border-t border-gray-200 pt-6">
             <button type="button" className="btn-secondary w-full border-red-200 text-red-600"
               disabled={state.data.hasBills} onClick={() => setConfirmDelete(true)}>
-              刪除活動
+              刪除揪團
             </button>
             <p className="text-center text-xs text-gray-500">
-              {state.data.hasBills ? "活動已有帳單，不能刪除" : "刪除後無法復原"}
+              {state.data.hasBills ? "揪團已有帳單，不能刪除" : "刪除後無法復原"}
             </p>
             {deleteError && <p className="text-center text-sm text-red-600">{deleteError}</p>}
           </section>
 
-          <ConfirmDialog open={confirmDelete} title="刪除這個活動？" confirmLabel="刪除" danger busy={deleting}
+          <ConfirmDialog open={confirmDelete} title="刪除這個揪團？" confirmLabel="刪除" danger busy={deleting}
             onConfirm={() => void remove()} onCancel={() => setConfirmDelete(false)}>
             「{state.data.event.title}」會連同成員名單一起刪除，無法復原。
           </ConfirmDialog>

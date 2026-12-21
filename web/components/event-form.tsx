@@ -51,7 +51,7 @@ export function EventForm({
 
   return (
     <form onSubmit={submit} className="space-y-5" noValidate>
-      <Field label="活動名稱" htmlFor="title" required error={errors.title}>
+      <Field label="揪團名稱" htmlFor="title" required error={errors.title}>
         <input
           id="title"
           className="input"
@@ -95,7 +95,7 @@ export function EventForm({
         label="幣別"
         htmlFor="currency"
         error={errors.currency}
-        hint={currencyLocked ? "活動已有帳單，不能更改幣別" : "同一活動的帳單都用這個幣別"}
+        hint={currencyLocked ? "揪團已有帳單，不能更改幣別" : "同一揪團的帳單都用這個幣別"}
       >
         <select id="currency" className="input" value={values.currency} disabled={currencyLocked}
           onChange={(e) => set("currency", e.target.value)}>

@@ -69,7 +69,7 @@ export function MembersTab({ event, onEventChange }: { event: EventItem; onEvent
         (event.is_published && inviteCode ? (
           <InviteCard event={{ ...event, invite_code: inviteCode }} onCodeChange={setInviteCode} />
         ) : (
-          <p className="card text-sm text-gray-500">發布活動後就能分享邀請連結給團員。</p>
+          <p className="card text-sm text-gray-500">發布揪團後就能分享邀請連結給團員。</p>
         ))}
 
       {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
@@ -103,7 +103,7 @@ export function MembersTab({ event, onEventChange }: { event: EventItem; onEvent
       {meInList && (
         <button type="button" className="w-full py-2 text-sm text-red-600"
           onClick={() => setPending({ kind: "leave", member: meInList })}>
-          退出活動
+          退出揪團
         </button>
       )}
 
@@ -127,7 +127,7 @@ export function MembersTab({ event, onEventChange }: { event: EventItem; onEvent
 
       <ConfirmDialog
         open={pending !== null}
-        title={pending?.kind === "leave" ? "退出這個活動？" : `移除 ${pending?.member.display_name}？`}
+        title={pending?.kind === "leave" ? "退出這個揪團？" : `移除 ${pending?.member.display_name}？`}
         confirmLabel={pending?.kind === "leave" ? "退出" : "移除"}
         danger
         busy={busy}
@@ -135,7 +135,7 @@ export function MembersTab({ event, onEventChange }: { event: EventItem; onEvent
         onCancel={() => setPending(null)}
       >
         {pending?.kind === "leave"
-          ? "退出後就看不到這個活動，要再加入需要新的邀請。已有帳單紀錄的成員不能退出。"
+          ? "退出後就看不到這個揪團，要再加入需要新的邀請。已有帳單紀錄的成員不能退出。"
           : "已有建立、付款或分攤紀錄的成員不能移除。"}
       </ConfirmDialog>
     </div>

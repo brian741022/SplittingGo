@@ -23,7 +23,7 @@ const event: EventItem = {
 
 describe("活動表單檢查", () => {
   it("活動名稱必填、限 100 字", () => {
-    expect(validateEventForm(emptyEventForm()).title).toBe("請輸入活動名稱");
+    expect(validateEventForm(emptyEventForm()).title).toBe("請輸入揪團名稱");
     expect(validateEventForm({ ...emptyEventForm(), title: "  " }).title).toBeDefined();
     expect(validateEventForm({ ...emptyEventForm(), title: "字".repeat(101) }).title).toBeDefined();
     expect(validateEventForm({ ...emptyEventForm(), title: "字".repeat(100) })).toEqual({});

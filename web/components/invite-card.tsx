@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSession } from "../auth";
 import { copyText } from "../clipboard";
 import { errorMessage } from "../errors";
@@ -18,6 +18,22 @@ export function InviteCard({ event, onCodeChange }: { event: EventItem; onCodeCh
   const [busy, setBusy] = useState(false);
   const code = event.invite_code ?? "";
   const url = buildInviteUrl(LIFF_ID, code);
+  const [showQr, setShowQr] = useState(false);
+  const [qr, setQr] = useState<string | null>(null);
+
+  // 邀請碼更新後重新產生 QR Code；團員用 LINE 掃描就會開啟加入頁並直接加入
+  useEffect(() => {
+    if (!showQr) return;
+    let cancelled = false;
+    setQr(null);
+    void import("qrcode")
+      .then((QRCode) => QRCode.toDataURL(url, { width: 480, margin: 1, errorCorrectionLevel: "M" }))
+      .then((dataUrl) => !cancelled && setQr(dataUrl))
+      .catch(() => !cancelled && setError("QR Code 產生失敗"));
+    return () => {
+      cancelled = true;
+    };
+  }, [showQr, url]);
 
   const flash = (message: string) => {
     setError(null);
@@ -68,14 +84,28 @@ export function InviteCard({ event, onCodeChange }: { event: EventItem; onCodeCh
         <span className="font-mono text-sm tracking-wider text-gray-500">{code}</span>
       </div>
       <p className="break-all rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-500 select-all">{url}</p>
+      <button type="button" className="btn-primary w-full" onClick={() => void share()}>
+        分享到 LINE
+      </button>
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" className="btn-primary px-3" onClick={() => void share()}>
-          分享到 LINE
-        </button>
         <button type="button" className="btn-secondary px-3" onClick={() => void copy()}>
           複製連結
         </button>
+        <button type="button" className="btn-secondary px-3" aria-expanded={showQr} onClick={() => setShowQr((v) => !v)}>
+          {showQr ? "收起 QR Code" : "QR Code"}
+        </button>
       </div>
+      {showQr && (
+        <div className="flex flex-col items-center gap-2 py-2">
+          {qr ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={qr} alt="加入揪團的 QR Code" className="size-56 rounded-lg border border-gray-100" />
+          ) : (
+            <span className="flex size-56 items-center justify-center text-sm text-gray-400">產生中…</span>
+          )}
+          <p className="text-xs text-gray-500">請團員用 LINE 掃描，就會直接加入</p>
+        </div>
+      )}
       <button type="button" className="w-full text-center text-sm text-gray-500 underline"
         onClick={() => setConfirmRegenerate(true)}>
         重新產生邀請碼
