@@ -81,6 +81,8 @@ npx supabase link --project-ref <project-ref>
 npx supabase db push
 ```
 
+Supabase 2026-05-30 後建立的專案不會自動把資料表授權給 `service_role`，由 `20261221000000_service_role_grants.sql` 補上。少了它，`/api/v1/health` 的 `database` 會回 `{"error":"42501"}`。
+
 ## 登入
 
 1. 前端以 `liff.getIDToken()` 取得 ID token，呼叫 `POST /api/v1/auth/line`，本文為 `{ "id_token": "..." }`。
