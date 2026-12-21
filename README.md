@@ -138,7 +138,7 @@ npx supabase db push
 | --- | --- | --- |
 | 1 | 骨架：LIFF 登入、API 呼叫共用層、Tailwind 版面 | 完成 |
 | 2 | 我的活動、建立／編輯／發布／刪除活動 | 完成 |
-| 3 | 成員分頁、邀請分享（shareTargetPicker）、加入活動 | 未開始 |
+| 3 | 成員分頁、邀請分享（shareTargetPicker）、加入活動 | 完成 |
 | 4 | 帳單列表、新增／編輯／明細、圖片上傳 | 未開始 |
 | 5 | 結算分頁與整體實測 | 未開始 |
 
@@ -147,6 +147,7 @@ app/                 頁面
   page.tsx           我的活動（篩選草稿、分類，捲動載入）
   events/new/        建立活動
   events/[eventId]/  活動首頁（發布、分頁）與 edit/（編輯、刪除）
+  join/              加入活動（邀請連結 ?code= 或手動輸入）
 web/                 前端共用程式（只在瀏覽器執行）
   auth.tsx           AuthProvider：LIFF 初始化、換 access token、提供 useSession()
   liff.ts            LIFF SDK 初始化、跳轉登入（防無限迴圈）、檢查 ID token 效期
@@ -157,12 +158,17 @@ web/                 前端共用程式（只在瀏覽器執行）
   hooks.ts           useLoad（單筆）、usePagedList（cursor 分頁）
   event-form.ts      活動表單檢查、送出格式、編輯時只送改過的欄位
   format.ts          日期與活動時間顯示、分類樹攤平
+  invite.ts          邀請連結（https://liff.line.me/{LIFF ID}/join?code=）與分享用的 Flex 訊息
+  clipboard.ts       複製文字（Clipboard API 不能用時改用選取複製）
   components/        共用元件（頁面外框、表單欄位、分類選擇、確認視窗、列表載入）
 ```
 
 登入流程：任何頁面開啟時先 `liff.init()`；未登入就 `liff.login()` 並回到原頁。
 有 access token 就直接用，沒有或收到 401 時用 `liff.getIDToken()` 呼叫 `POST /api/v1/auth/line` 換新的；
 ID token 已過期或被拒時，登出 LIFF 再重新登入。
+
+邀請：主揪在成員分頁用 `liff.shareTargetPicker` 傳送 Flex 卡片（活動名稱、時間、主揪、加入按鈕），
+或複製 LIFF 連結。LIFF App 需要在 LINE Developers 後台開啟 shareTargetPicker。
 
 ## 環境變數
 

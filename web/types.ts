@@ -65,3 +65,8 @@ export interface CategoryNode {
   name: string;
   children: CategoryNode[];
 }
+
+export interface EventMember extends Member {
+  is_host: boolean;
+  join_time: string;
+}

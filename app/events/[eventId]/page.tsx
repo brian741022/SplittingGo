@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useCurrency, useSession } from "@/web/auth";
 import { AppShell } from "@/web/components/app-shell";
 import { ConfirmDialog } from "@/web/components/confirm-dialog";
+import { MembersTab } from "@/web/components/members-tab";
 import { PageError, PageLoading } from "@/web/components/page-state";
 import { ApiRequestError, errorMessage } from "@/web/errors";
 import { formatSchedule } from "@/web/format";
@@ -46,13 +47,21 @@ export default function EventPage() {
       ) : state.error || !event ? (
         <PageError error={state.error} onRetry={() => void state.reload()} />
       ) : (
-        <EventBody event={event} onChange={state.setData} />
+        <EventBody event={event} onChange={state.setData} onReload={() => void state.reload()} />
       )}
     </AppShell>
   );
 }
 
-function EventBody({ event, onChange }: { event: EventItem; onChange: (event: EventItem) => void }) {
+function EventBody({
+  event,
+  onChange,
+  onReload,
+}: {
+  event: EventItem;
+  onChange: (event: EventItem) => void;
+  onReload: () => void;
+}) {
   const { api } = useSession();
   const currency = useCurrency(event.currency);
   const [tab, setTab] = useState<TabKey>("bills");
@@ -107,11 +116,13 @@ function EventBody({ event, onChange }: { event: EventItem; onChange: (event: Ev
         ))}
       </nav>
 
-      <section className="card py-10 text-center text-sm text-gray-500">
-        {!event.is_published && tab !== "members"
-          ? "發布後才能開始記帳"
-          : `${TABS.find((t) => t.key === tab)?.label}功能會在下一階段加入`}
-      </section>
+      {tab === "members" ? (
+        <MembersTab event={event} onEventChange={onReload} />
+      ) : (
+        <section className="card py-10 text-center text-sm text-gray-500">
+          {!event.is_published ? "發布後才能開始記帳" : `${TABS.find((t) => t.key === tab)?.label}功能會在下一階段加入`}
+        </section>
+      )}
 
       <ConfirmDialog open={confirmPublish} title="發布這個活動？" confirmLabel="發布" busy={publishing}
         onConfirm={() => void publish()} onCancel={() => setConfirmPublish(false)}>
