@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  /* LINE 品牌綠 */
+  --color-line: #06c755;
+  --color-line-dark: #05a647;
+  --color-line-light: #e6f9ee;
+}
+
+html,
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-line px-5 py-3 font-semibold text-white
+      transition active:bg-line-dark disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3
+      font-semibold text-gray-700 transition active:bg-gray-100 disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-4 shadow-sm;
+  }
+}
