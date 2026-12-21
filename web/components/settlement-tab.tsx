@@ -53,7 +53,7 @@ export function SettlementTab({ event }: { event: EventItem }) {
             {money(status.amount)}
           </p>
         )}
-        <p className="mt-1 text-xs text-gray-500">活動總花費 {money(settlement.total)}</p>
+        <p className="mt-1 text-xs text-gray-500">揪團總花費 {money(settlement.total)}</p>
       </section>
 
       <section className="card space-y-2 p-0 pt-3">

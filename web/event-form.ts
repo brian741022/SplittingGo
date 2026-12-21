@@ -55,8 +55,8 @@ export function eventToForm(event: EventItem): EventFormValues {
 export function validateEventForm(values: EventFormValues): Record<string, string> {
   const errors: Record<string, string> = {};
   const title = values.title.trim();
-  if (!title) errors.title = "請輸入活動名稱";
-  else if (Array.from(title).length > 100) errors.title = "活動名稱最多 100 字";
+  if (!title) errors.title = "請輸入揪團名稱";
+  else if (Array.from(title).length > 100) errors.title = "揪團名稱最多 100 字";
   if (values.content.length > 2000) errors.content = "說明最多 2000 字";
   if (values.start_time && !values.start_day) errors.start_day = "有開始時間就要有開始日期";
   if (values.end_time && !values.end_day) errors.end_day = "有結束時間就要有結束日期";

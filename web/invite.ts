@@ -40,7 +40,7 @@ export function buildInviteMessage(event: EventItem, hostName: string, url: stri
         type: "box",
         layout: "vertical",
         contents: [
-          { type: "button", style: "primary", color: "#06C755", action: { type: "uri", label: "加入活動", uri: url } },
+          { type: "button", style: "primary", color: "#06C755", action: { type: "uri", label: "加入揪團", uri: url } },
         ],
       },
     },

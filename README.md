@@ -150,7 +150,8 @@ app/                 頁面
   events/[eventId]/  活動首頁（發布、分頁）與 edit/（編輯、刪除）
   events/[eventId]/bills/new/  新增帳單
   bills/[billId]/    帳單明細（建立者可刪除）與 edit/（整筆更新）
-  join/              加入活動（邀請連結 ?code= 或手動輸入）
+  join/              加入揪團：邀請連結或 QR Code（?code=）點開就直接加入
+  help/              使用說明
 web/                 前端共用程式（只在瀏覽器執行）
   auth.tsx           AuthProvider：LIFF 初始化、換 access token、提供 useSession()
   liff.ts            LIFF SDK 初始化、跳轉登入（防無限迴圈）、檢查 ID token 效期
@@ -174,7 +175,11 @@ web/                 前端共用程式（只在瀏覽器執行）
 ID token 已過期或被拒時，登出 LIFF 再重新登入。
 
 邀請：主揪在成員分頁用 `liff.shareTargetPicker` 傳送 Flex 卡片（活動名稱、時間、主揪、加入按鈕），
-或複製 LIFF 連結。LIFF App 需要在 LINE Developers 後台開啟 shareTargetPicker。
+複製 LIFF 連結，或讓團員用 LINE 掃 QR Code。點開連結就直接加入，不需要再輸入邀請碼。
+LIFF App 需要在 LINE Developers 後台開啟 shareTargetPicker。
+
+從 LINE 官方帳號開啟：rich menu 兩格，「建立揪團」連到 `https://liff.line.me/{LIFF ID}/events/new`，
+「我的揪團」連到 `https://liff.line.me/{LIFF ID}/`。
 
 ## 環境變數
 
