@@ -9,8 +9,13 @@ export function createFakeDb() {
   let tableResult: Result = { data: null, error: null };
   const storageCalls: Array<{ op: string; args: unknown[] }> = [];
   const uploaded = new Set<string>();
+  let bucketResult: Result = { data: { id: "bill-images" }, error: null };
 
   const storage = {
+    async getBucket(id: string) {
+      storageCalls.push({ op: "getBucket", args: [id] });
+      return bucketResult;
+    },
     from(_bucket: string) {
       const record = (op: string, args: unknown[]) => storageCalls.push({ op, args });
       return {
@@ -77,6 +82,9 @@ export function createFakeDb() {
     on(fn: string, handler: RpcHandler | Result) {
       handlers.set(fn, typeof handler === "function" ? handler : () => handler);
     },
+    setBucketResult(result: Result) {
+      bucketResult = result;
+    },
     setTableResult(result: Result) {
       tableResult = result;
     },
@@ -87,6 +95,7 @@ export function createFakeDb() {
       tableResult = { data: null, error: null };
       storageCalls.length = 0;
       uploaded.clear();
+      bucketResult = { data: { id: "bill-images" }, error: null };
     },
   };
 }
