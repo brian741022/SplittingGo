@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AuthProvider } from "@/web/auth";
+import "@fontsource/huninn";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#06c755",
+  themeColor: "#ff6b4a",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

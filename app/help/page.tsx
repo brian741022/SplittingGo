@@ -45,7 +45,7 @@ export default function HelpPage() {
         {SECTIONS.map((section) => (
           <section key={section.title} className="card space-y-2">
             <h2 className="font-semibold">{section.title}</h2>
-            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-gray-700">
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-ink/80">
               {section.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}

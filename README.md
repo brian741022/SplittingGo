@@ -145,6 +145,8 @@ Supabase 2026-05-30 後建立的專案不會自動把資料表授權給 `service
 | 4 | 帳單列表、新增／編輯／明細、圖片上傳 | 完成 |
 | 5 | 結算分頁（實測待 LIFF App 建立後進行） | 完成 |
 
+視覺風格「夕陽公路」：顏色定義在 `app/globals.css` 的 `@theme`（`brand` 珊瑚橘、`sun` 暖陽黃、`ink` 深海藍文字、`sand` 米色底、`edge` 邊框、`muted` 次要文字），標題用粉圓體（`@fontsource/huninn`，`font-display`）。揪團卡片做成登機證（`.ticket-stub`），揪團頁與首頁用夕陽漸層（`.bg-sunset`）加山景（`web/components/scenery.tsx`）。
+
 ```
 app/                 頁面
   page.tsx           我的活動（篩選草稿、分類，捲動載入）

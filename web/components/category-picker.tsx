@@ -30,14 +30,14 @@ export function CategoryPicker({
     </button>
   );
 
-  if (tree.length === 0) return <p className="text-sm text-gray-500">目前沒有分類可選</p>;
+  if (tree.length === 0) return <p className="text-sm text-muted">目前沒有分類可選</p>;
   return (
     <div className="space-y-3">
       {tree.map((root) => (
         <div key={root.category_id} className="space-y-1.5">
           <div className="flex flex-wrap gap-2">{chip(root)}</div>
           {root.children.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-l-2 border-gray-200 pl-3">
+            <div className="flex flex-wrap gap-2 border-l-2 border-edge pl-3">
               {flatten(root.children).map(chip)}
             </div>
           )}

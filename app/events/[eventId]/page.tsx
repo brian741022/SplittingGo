@@ -36,9 +36,11 @@ export default function EventPage() {
     <AppShell
       title={event?.title ?? "揪團"}
       backHref="/"
+      cover={event ? <EventCover event={event} /> : null}
       actions={
         event?.is_host && (
-          <Link href={`/events/${event.event_id}/edit`} className="rounded-lg px-2 py-1 text-sm text-line-dark">
+          <Link href={`/events/${event.event_id}/edit`}
+            className="rounded-full bg-white/25 px-3 py-1.5 text-sm font-bold active:bg-white/40">
             編輯
           </Link>
         )
@@ -52,6 +54,23 @@ export default function EventPage() {
         <EventBody event={event} onChange={state.setData} onReload={() => void state.reload()} />
       )}
     </AppShell>
+  );
+}
+
+function EventCover({ event }: { event: EventItem }) {
+  const schedule = formatSchedule(event);
+  return (
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap gap-1.5">
+        {!event.is_published && <span className="badge bg-white/90 text-brand-dark">草稿</span>}
+        {event.is_host && <span className="badge bg-white/25">你是主揪</span>}
+      </div>
+      <h2 className="font-display text-[26px] leading-snug break-words">{event.title}</h2>
+      <p className="flex flex-wrap gap-x-3 text-sm opacity-95">
+        {schedule && <span>{schedule}</span>}
+        <span>{event.member_count} 人</span>
+      </p>
+    </div>
   );
 }
 
@@ -70,7 +89,6 @@ function EventBody({
   const [confirmPublish, setConfirmPublish] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [publishError, setPublishError] = useState<string | null>(null);
-  const schedule = formatSchedule(event);
 
   async function publish() {
     setPublishing(true);
@@ -89,14 +107,11 @@ function EventBody({
   return (
     <div className="space-y-4">
       <section className="card space-y-2">
-        <div className="flex flex-wrap gap-2">
-          {!event.is_published && <span className="badge bg-amber-100 text-amber-800">草稿</span>}
-          {event.is_host && <span className="badge bg-line-light text-line-dark">你是主揪</span>}
-          <span className="badge bg-gray-100 text-gray-600">{currency.name}（{currency.code}）</span>
-          <span className="badge bg-gray-100 text-gray-600">{event.member_count} 人</span>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted">幣別</span>
+          <span className="font-bold">{currency.name}（{currency.code}）</span>
         </div>
-        {schedule && <p className="text-sm text-gray-600">{schedule}</p>}
-        {event.content && <p className="text-sm whitespace-pre-wrap text-gray-700">{event.content}</p>}
+        {event.content && <p className="border-t border-edge pt-2 text-sm whitespace-pre-wrap text-ink/80">{event.content}</p>}
       </section>
 
       {!event.is_published && (
@@ -109,10 +124,10 @@ function EventBody({
         </section>
       )}
 
-      <nav className="flex rounded-xl bg-gray-200 p-1" role="tablist">
+      <nav className="flex rounded-2xl bg-white p-1 shadow-[0_2px_8px_rgba(23,58,79,0.05)]" role="tablist">
         {TABS.map((t) => (
           <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
-            className={`flex-1 rounded-lg py-2 text-sm font-medium ${tab === t.key ? "bg-white shadow-sm" : "text-gray-600"}`}>
+            className={`flex-1 rounded-xl py-2 font-display transition ${tab === t.key ? "bg-brand text-white" : "text-muted"}`}>
             {t.label}
           </button>
         ))}
@@ -128,7 +143,7 @@ function EventBody({
 
       <ConfirmDialog open={confirmPublish} title="發布這個揪團？" confirmLabel="發布" busy={publishing}
         onConfirm={() => void publish()} onCancel={() => setConfirmPublish(false)}>
-        發布後成員可以用邀請連結加入並開始記帳。<strong className="text-gray-800">發布後不能改回草稿。</strong>
+        發布後成員可以用邀請連結加入並開始記帳。<strong className="text-ink">發布後不能改回草稿。</strong>
       </ConfirmDialog>
     </div>
   );

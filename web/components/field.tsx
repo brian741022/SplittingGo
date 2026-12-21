@@ -18,7 +18,7 @@ export function Field({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-gray-700">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-ink/80">
         {label}
         {required && <span className="ml-0.5 text-red-500">*</span>}
       </label>
@@ -26,7 +26,7 @@ export function Field({
       {error ? (
         <p className="text-sm text-red-600">{error}</p>
       ) : (
-        hint && <p className="text-xs text-gray-500">{hint}</p>
+        hint && <p className="text-xs text-muted">{hint}</p>
       )}
     </div>
   );

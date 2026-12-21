@@ -76,12 +76,12 @@ function BillDetail({ bill, event, members }: { bill: Bill; event: EventItem; me
     const m = byId.get(id);
     return (
       <li key={id} className="flex items-center gap-3 px-4 py-2.5">
-        {m ? <Avatar member={m} size="sm" /> : <span className="size-8 rounded-full bg-gray-100" />}
+        {m ? <Avatar member={m} size="sm" /> : <span className="size-8 rounded-full bg-sand" />}
         <span className="flex-1 truncate">
           {name(id)}
-          {id === me.member_id && <span className="ml-1 text-sm text-gray-400">（你）</span>}
+          {id === me.member_id && <span className="ml-1 text-sm text-muted">（你）</span>}
         </span>
-        <span className="text-sm text-gray-600 tabular-nums">{right}</span>
+        <span className="text-sm text-ink/80 tabular-nums">{right}</span>
       </li>
     );
   };
@@ -89,29 +89,29 @@ function BillDetail({ bill, event, members }: { bill: Bill; event: EventItem; me
   return (
     <div className="space-y-4">
       <section className="card space-y-1 text-center">
-        <p className="text-sm text-gray-500">{event.title}</p>
+        <p className="text-sm text-muted">{event.title}</p>
         <h2 className="text-lg font-semibold break-words">{bill.title}</h2>
         <p className="text-3xl font-bold tabular-nums">{formatAmount(bill.total, currency)}</p>
-        <p className="text-sm text-gray-500">由 {name(bill.payer_id)} 付款</p>
+        <p className="text-sm text-muted">由 {name(bill.payer_id)} 付款</p>
       </section>
 
       <section className="card space-y-2 p-0 pt-3">
-        <h3 className="px-4 text-sm font-medium text-gray-500">
+        <h3 className="px-4 text-sm font-medium text-muted">
           {bill.split_mode === "equal" ? `均分，共 ${bill.shares.length} 人` : "自訂金額"}
         </h3>
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-y divide-edge">
           {bill.shares.map((s) =>
             row(s.member_id, s.charge === null ? "均分" : formatAmount(s.charge, currency)),
           )}
         </ul>
         {bill.split_mode === "equal" && (
-          <p className="px-4 pb-3 text-xs text-gray-400">均分的實際金額會在結算時加總全部帳單後計算。</p>
+          <p className="px-4 pb-3 text-xs text-muted">均分的實際金額會在結算時加總全部帳單後計算。</p>
         )}
       </section>
 
       {(bill.content || bill.image_url) && (
         <section className="card space-y-3">
-          {bill.content && <p className="text-sm whitespace-pre-wrap text-gray-700">{bill.content}</p>}
+          {bill.content && <p className="text-sm whitespace-pre-wrap text-ink/80">{bill.content}</p>}
           {bill.image_url && (
             <button type="button" onClick={() => setZoom(true)} className="block w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -121,7 +121,7 @@ function BillDetail({ bill, event, members }: { bill: Bill; event: EventItem; me
         </section>
       )}
 
-      <p className="text-center text-xs text-gray-400">
+      <p className="text-center text-xs text-muted">
         {name(bill.created_by)} 建立於 {timeFormat.format(new Date(bill.create_time))}
         {bill.update_time && `，${timeFormat.format(new Date(bill.update_time))} 修改`}
       </p>

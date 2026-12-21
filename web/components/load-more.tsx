@@ -30,7 +30,7 @@ export function LoadMore({
 
   if (error) {
     return (
-      <div className="flex flex-col items-center gap-2 py-4 text-sm text-gray-600">
+      <div className="flex flex-col items-center gap-2 py-4 text-sm text-ink/80">
         <p>{errorMessage(error)}</p>
         <button type="button" className="btn-secondary py-2" onClick={onRetry}>
           重試
@@ -40,7 +40,7 @@ export function LoadMore({
   }
   if (done) return null;
   return (
-    <div ref={ref} className="py-4 text-center text-sm text-gray-400">
+    <div ref={ref} className="py-4 text-center text-sm text-muted">
       {loading ? "載入中…" : ""}
     </div>
   );

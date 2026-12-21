@@ -70,12 +70,12 @@ export default function EditEventPage() {
             }}
           />
 
-          <section className="space-y-2 border-t border-gray-200 pt-6">
+          <section className="space-y-2 border-t border-edge pt-6">
             <button type="button" className="btn-secondary w-full border-red-200 text-red-600"
               disabled={state.data.hasBills} onClick={() => setConfirmDelete(true)}>
               刪除揪團
             </button>
-            <p className="text-center text-xs text-gray-500">
+            <p className="text-center text-xs text-muted">
               {state.data.hasBills ? "揪團已有帳單，不能刪除" : "刪除後無法復原"}
             </p>
             {deleteError && <p className="text-center text-sm text-red-600">{deleteError}</p>}
