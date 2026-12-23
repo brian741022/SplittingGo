@@ -24,7 +24,7 @@ export default function EditBillPage() {
   }, [api, billId, me.member_id]);
 
   return (
-    <AppShell title="編輯帳單" backHref={`/bills/${billId}`}>
+    <AppShell title="編輯帳單" backHref={`/games/bills/${billId}`}>
       {state.loading ? (
         <PageLoading />
       ) : state.error || !state.data ? (
@@ -50,7 +50,7 @@ function EditBill({ bill, event, members }: { bill: Bill; event: EventItem; memb
       submitLabel="儲存"
       onSubmit={async (payload) => {
         await api.request<Bill>("PUT", `/bills/${bill.bill_id}`, { body: payload });
-        router.replace(`/bills/${bill.bill_id}`);
+        router.replace(`/games/bills/${bill.bill_id}`);
       }}
     />
   );

@@ -40,7 +40,7 @@ const SECTIONS: Array<{ title: string; items: string[] }> = [
 /** 使用說明 */
 export default function HelpPage() {
   return (
-    <AppShell title="使用說明" backHref="/">
+    <AppShell title="使用說明" backHref="/games">
       <div className="space-y-4">
         {SECTIONS.map((section) => (
           <section key={section.title} className="card space-y-2">

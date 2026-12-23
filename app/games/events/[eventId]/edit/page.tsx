@@ -18,7 +18,7 @@ export default function EditEventPage() {
   const { api } = useSession();
   const router = useRouter();
   const eventId = useIdParam("eventId");
-  const backHref = `/events/${eventId}`;
+  const backHref = `/games/events/${eventId}`;
 
   const state = useLoad(async () => {
     if (eventId === null) throw new ApiRequestError(404, "NOT_FOUND", "");
@@ -40,7 +40,7 @@ export default function EditEventPage() {
     setDeleteError(null);
     try {
       await api.request("DELETE", `/events/${eventId}`);
-      router.replace("/");
+      router.replace("/games");
     } catch (error) {
       setDeleteError(errorMessage(error));
       setConfirmDelete(false);

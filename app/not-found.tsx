@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-8 text-center">
       <p className="text-ink/80">找不到這個頁面</p>
       <Link href="/" className="btn-primary">
-        回到我的揪團
+        回到首頁
       </Link>
     </div>
   );

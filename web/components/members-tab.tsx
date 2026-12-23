@@ -58,7 +58,7 @@ export function MembersTab({ event, onEventChange }: { event: EventItem; onEvent
   const remove = (member: EventMember, leaving: boolean) =>
     run(
       () => api.request("DELETE", `/events/${event.event_id}/members/${member.member_id}`),
-      leaving ? () => router.replace("/") : refresh,
+      leaving ? () => router.replace("/games") : refresh,
     );
 
   const meInList = members.items.find((m) => m.member_id === me.member_id);

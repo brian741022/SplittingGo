@@ -35,11 +35,11 @@ export default function EventPage() {
   return (
     <AppShell
       title={event?.title ?? "揪團"}
-      backHref="/"
+      backHref="/games"
       cover={event ? <EventCover event={event} /> : null}
       actions={
         event?.is_host && (
-          <Link href={`/events/${event.event_id}/edit`}
+          <Link href={`/games/events/${event.event_id}/edit`}
             className="rounded-full bg-white/25 px-3 py-1.5 text-sm font-bold active:bg-white/40">
             編輯
           </Link>
