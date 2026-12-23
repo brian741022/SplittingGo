@@ -9,7 +9,7 @@ export function EventCard({ event }: { event: EventItem }) {
   const schedule = formatSchedule(event);
   const [year, month, day] = event.start_day?.split("-").map(Number) ?? [];
   return (
-    <Link href={`/events/${event.event_id}`}
+    <Link href={`/games/events/${event.event_id}`}
       className="card flex p-0 transition active:scale-[0.99]">
       <div className="min-w-0 flex-1 space-y-1.5 px-4 py-3.5">
         <div className="flex flex-wrap gap-1.5">

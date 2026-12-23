@@ -24,7 +24,7 @@ export default function NewBillPage() {
   }, [api, eventId]);
 
   return (
-    <AppShell title="新增帳單" backHref={`/events/${eventId}`}>
+    <AppShell title="新增帳單" backHref={`/games/events/${eventId}`}>
       {state.loading ? (
         <PageLoading />
       ) : state.error || !state.data ? (
@@ -50,7 +50,7 @@ function NewBill({ event, members }: { event: EventItem; members: EventMember[] 
       submitLabel="新增帳單"
       onSubmit={async (payload) => {
         const bill = await api.request<Bill>("POST", `/events/${event.event_id}/bills`, { body: payload });
-        router.replace(`/bills/${bill.bill_id}`);
+        router.replace(`/games/bills/${bill.bill_id}`);
       }}
     />
   );

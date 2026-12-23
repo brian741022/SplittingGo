@@ -16,7 +16,7 @@ export function PageError({ error, onRetry }: { error: unknown; onRetry?: () => 
             重試
           </button>
         )}
-        <Link href="/" className="btn-primary">
+        <Link href="/games" className="btn-primary">
           回到我的揪團
         </Link>
       </div>
