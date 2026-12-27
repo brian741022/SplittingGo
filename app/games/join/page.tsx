@@ -15,7 +15,7 @@ import type { EventItem } from "@/web/types";
  */
 export default function JoinPage() {
   return (
-    <AppShell title="加入揪團" backHref="/">
+    <AppShell title="加入揪團" backHref="/games">
       <Suspense>
         <Join />
       </Suspense>
@@ -44,7 +44,7 @@ function useJoin() {
     setError(null);
     try {
       const event = await api.request<EventItem>("POST", "/events/join", { body: { invite_code: code } });
-      router.replace(`/events/${event.event_id}`);
+      router.replace(`/games/events/${event.event_id}`);
     } catch (err) {
       setError(joinErrorMessage(err));
       setBusy(false);
@@ -78,7 +78,7 @@ function JoinFromLink({ code }: { code: string }) {
         <button type="button" className="btn-secondary" disabled={busy} onClick={() => void join(code)}>
           重試
         </button>
-        <Link href="/" className="btn-primary">
+        <Link href="/games" className="btn-primary">
           我的揪團
         </Link>
       </div>

@@ -8,7 +8,7 @@ const dateFormat = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", m
 export function BillCard({ bill, payer, currency, myId }: { bill: Bill; payer?: Member; currency: Currency; myId: number }) {
   const mine = bill.shares.find((s) => s.member_id === myId);
   return (
-    <Link href={`/bills/${bill.bill_id}`} className="flex items-center gap-3 px-4 py-3 active:bg-sand">
+    <Link href={`/games/bills/${bill.bill_id}`} className="flex items-center gap-3 px-4 py-3 active:bg-sand">
       {payer ? <Avatar member={payer} /> : <span className="size-10 rounded-full bg-sand" />}
       <div className="min-w-0 flex-1">
         <p className="truncate font-medium">{bill.title}</p>

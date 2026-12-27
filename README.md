@@ -135,7 +135,14 @@ Supabase 2026-05-30 後建立的專案不會自動把資料表授權給 `service
 
 ## 前端（LINE LIFF）
 
-前端與 API 放在同一個 Next.js 專案、同一個網域，頁面只在 LINE LIFF 裡開啟，全部在瀏覽器端執行。規格見前端頁面規劃文件。
+前端與 API 放在同一個 Next.js 專案、同一個網域。網址分工：
+
+- `https://sg.fasteering.com/`：官網（`app/page.tsx`、`app/landing.css`），一般瀏覽器可看，不載入 LIFF。
+- `https://sg.fasteering.com/games`：App 本體（`app/games/`），只在 LINE LIFF 裡開啟，全部在瀏覽器端執行。LIFF App 的 Endpoint URL 要設成這個網址。
+- `/api/v1`：API，路徑不變。
+
+舊的 App 網址（`/events/*`、`/bills/*`、`/join`、`/help`）與帶 `liff.state` 的根目錄會轉址到 `/games`（`next.config.ts`）。
+LIFF 連結 `https://liff.line.me/{LIFF ID}/...` 的路徑是接在 Endpoint URL 後面，所以 Endpoint 改成 `/games` 後，舊的邀請連結與 rich menu 連結都不用改。規格見前端頁面規劃文件。
 
 | 階段 | 內容 | 狀態 |
 | --- | --- | --- |

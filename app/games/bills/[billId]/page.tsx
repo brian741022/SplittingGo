@@ -36,7 +36,7 @@ export default function BillPage() {
   }, [api, billId]);
 
   return (
-    <AppShell title="帳單明細" backHref={state.data ? `/events/${state.data.event.event_id}` : "/"}>
+    <AppShell title="帳單明細" backHref={state.data ? `/games/events/${state.data.event.event_id}` : "/games"}>
       {state.loading ? (
         <PageLoading />
       ) : state.error || !state.data ? (
@@ -64,7 +64,7 @@ function BillDetail({ bill, event, members }: { bill: Bill; event: EventItem; me
     setDeleting(true);
     try {
       await api.request("DELETE", `/bills/${bill.bill_id}`);
-      router.replace(`/events/${event.event_id}`);
+      router.replace(`/games/events/${event.event_id}`);
     } catch (e) {
       setError(errorMessage(e));
       setConfirmDelete(false);
@@ -133,7 +133,7 @@ function BillDetail({ bill, event, members }: { bill: Bill; event: EventItem; me
           <button type="button" className="btn-secondary border-red-200 text-red-600" onClick={() => setConfirmDelete(true)}>
             刪除
           </button>
-          <Link href={`/bills/${bill.bill_id}/edit`} className="btn-primary">
+          <Link href={`/games/bills/${bill.bill_id}/edit`} className="btn-primary">
             編輯
           </Link>
         </div>

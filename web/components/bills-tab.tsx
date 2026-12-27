@@ -68,7 +68,7 @@ export function BillsTab({ event }: { event: EventItem }) {
       <LoadMore loading={bills.loading} done={bills.done} error={bills.error}
         onLoadMore={bills.loadMore} onRetry={bills.retry} />
 
-      <Link href={`/events/${event.event_id}/bills/new`} aria-label="新增帳單"
+      <Link href={`/games/events/${event.event_id}/bills/new`} aria-label="新增帳單"
         className="btn-primary fixed right-[max(1.25rem,calc(50%-14.75rem))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-10 px-6 py-3.5 text-base">
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden>
           <path d="M12 5v14M5 12h14" strokeLinecap="round" />
